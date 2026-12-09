@@ -12,7 +12,7 @@ __pycache__/
 *.gdx
 # Image and document files
 *.png
-*.pdf
+# *.pdf
 *.docx
 *.md
 !HOWTO.md

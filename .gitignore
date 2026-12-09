@@ -22,7 +22,7 @@ __pycache__/
 *.out
 *.toc
 *.fls
-*.bib
+# *.bib
 *.bbl
 *.blg
 *.synctex.gz

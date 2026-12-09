@@ -51,6 +51,29 @@ We propose to build Canada's first national and provincial hybrid waste input-ou
 
 \textbf{Understanding of the assignment.} Canada's recycling systems are large and changing fast, but they are not visible as such in the national accounts: recycling is hidden inside waste management, in scrap and recyclable-material wholesaling, and in the manufacturing industries that use secondary materials. Extended producer responsibility (EPR) is moving costs from municipalities to producers: Ontario's Blue Box became fully producer-run on January 1, 2026, and Quebec is extending its deposit system to 2027. CIC needs an estimate that is (1) defined transparently, within the Phase~1 scope of recycling and resource recovery with a focus on regulated EPR and deposit-return systems; (2) free of double-counting across producer fees, service revenues, deposits and commodity sales; (3) credible at provincial level; and (4) owned by CIC and updatable in Phases~2 and~3. The report will be published by CIC for industry and government audiences making investment and policy decisions, so every number must be traceable to a documented source.
 
+\textbf{What the RFP asks for.} The RFP sets eight objectives (section~3): (i)~a transparent, replicable definition and accounting framework; (ii)~direct impacts plus indirect and induced effects; (iii)~national and provincial/territorial estimates where data are reliable; (iv)~output/revenue, GDP, employment/FTEs, labour income and government tax revenues; (v)~identified data gaps and defensible methods for combining primary data with Statistics Canada sources; (vi)~no double-counting across streams, EPR systems, collection, processing, brokerage and end markets; (vii)~a method extendable to reuse, repair, remanufacturing and resource-intensive sectors; and (viii)~communication materials for government, industry, investors and the public. It covers the ten streams of section~4, each priced separately; the eleven methodology requirements of section~5 (\secref{sec:method}, \secref{sec:data}); and deliverables 6.i--6.x on the section~7 schedule (\secref{sec:workplan}). Table~\ref{tab:outputs} lists the results we will provide, following Appendix~A, for the 2023 base year, for Canada and each of the 13 provinces and territories (with suppressed or low-confidence cells flagged), for each stream (plastics as a distinct category) and, where reliable, by function (collection, sorting and processing, brokerage and trade, end markets).
+
+\begin{center}
+\small
+\captionof{table}{Results to be provided (RFP Appendix~A).}
+\label{tab:outputs}
+\begin{tabularx}{\textwidth}{@{} >{\raggedright\arraybackslash}p{0.34\textwidth} >{\raggedright\arraybackslash}p{0.22\textwidth} Y @{}}
+\toprule
+\textbf{Indicator} & \textbf{Unit} & \textbf{Breakdown} \\
+\midrule
+Output/revenue attributable to circular activities & \$ million & Direct, indirect, induced and total; stream; function; province \\
+GDP (value added) & \$ million & As above \\
+Employment & Jobs; FTEs & As above \\
+Labour income/compensation & \$ million & As above \\
+Tax revenues & \$ million & Federal, provincial/territorial and local; province \\
+Physical throughput & Tonnes collected, processed, marketed & Stream; function; province \\
+Economic intensity ratios & GDP (\$/t); jobs per 1,000~t & Stream; province \\
+Avoided disposal, avoided virgin materials, GHG & t; t CO$_2$e & Stream; province; never added to GDP (\secref{sec:env}) \\
+Sensitivity and data quality & 90\% range; confidence flag & Every result (\secref{sec:uncert}) \\
+\bottomrule
+\end{tabularx}
+\end{center}
+
 \textbf{Recommended base year: 2023.} CIC invited proponents to recommend a base year. We recommend 2023 because it is the latest year with provincial and territorial supply and use tables (released November 5, 2026), which an interprovincial model needs \citep{statcan2026sut}. Provincial symmetric tables stop at 2022, which we use as a benchmark \citep{statcan2025pio}. Program data for 2023 are complete and audited. When the 2024 tables are released, CIC can rerun the model with the pipeline we deliver (\secref{sec:software}).
 
 \textbf{Our approach in brief.}
@@ -110,7 +133,7 @@ Q\&A: scope limited to recycling and resource recovery & \secref{sec:wio}; Annex
 \section{Methodology}
 \label{sec:method}
 
-The model has three modules. Module~A carries every contractual deliverable; Module~B sharpens the induced effects; Module~C (optional) adds forward-looking scenarios. Sections~\ref{sec:base}--\ref{sec:software} describe them; the stream-by-stream mappings, data and price sources are in \secref{sec:sectors}.
+The model has three modules. Module~A carries every contractual deliverable; Module~B sharpens the induced effects; Module~C (optional) adds projected scenarios. Sections~\ref{sec:base}--\ref{sec:software} describe them; the stream-by-stream mappings, data and price sources are in \secref{sec:sectors}.
 
 \subsection{Base tables and the interprovincial model}
 \label{sec:base}
@@ -120,7 +143,7 @@ We use Statistics Canada's 2023 provincial and territorial supply and use tables
 \mathbf{x}^{r} = \sum_{s} \mathbf{L}^{rs}\mathbf{f}^{s}, \qquad \mathbf{L} = (\mathbf{I}-\mathbf{A})^{-1},
 \label{eq:mrio}
 \end{equation}
-and value added, jobs and taxes follow from coefficient vectors $\mathbf{v}$, $\mathbf{l}$ and $\mathbf{t}$ applied to $\mathbf{x}$ \citep{miller2009}. Taxes on products and production by province come from the supply and use tables and are split into federal, provincial and local shares.
+and value added, jobs and taxes follow from coefficient vectors $\mathbf{v}$, $\mathbf{l}$ and $\mathbf{t}$ applied to $\mathbf{x}$ in \eqref{eq:mrio} \citep{miller2009}. Taxes on products and production by province come from the supply and use tables and are split into federal, provincial and local shares.
 
 \subsection{Waste input-output extension and stream disaggregation}
 \label{sec:wio}
@@ -130,14 +153,39 @@ Following \citet{nakamura2002} and the supply-use form of \citet{lenzen2014}, go
 \begin{pmatrix} \mathbf{x}_{I} \\ \mathbf{x}_{II} \end{pmatrix} = \tilde{\mathbf{L}} \begin{pmatrix} \mathbf{f}_{I} \\ \mathbf{S}\mathbf{w}_{f} \end{pmatrix},
 \label{eq:wio}
 \end{equation}
-\begin{equation*}
+\begin{equation}
 \tilde{\mathbf{L}} = \begin{pmatrix} \mathbf{I}-\mathbf{A}_{I,I} & -\mathbf{A}_{I,II} \\ -\mathbf{S}\mathbf{G}_{I} & \mathbf{I}-\mathbf{S}\mathbf{G}_{II} \end{pmatrix}^{-1}.
-\end{equation*}
-$\mathbf{G}$ holds net waste generation per unit of output and $\mathbf{w}_f$ is household waste. $\mathbf{S}$ is built from program and survey tonnage for each stream and province. The result is mixed-unit: goods in dollars, waste in tonnes \citep{aguilarhernandez2018}.
+\label{eq:wioinv}
+\end{equation}
+In \eqref{eq:wio} and \eqref{eq:wioinv}, $\mathbf{G}$ holds net waste generation per unit of output (t/\$) and $\mathbf{w}_f$ is household waste. $\mathbf{S}$ is built from program and survey tonnage for each stream and province; the sources for $\mathbf{G}$, $\mathbf{w}_f$, $\mathbf{S}$ and the functional split are in Table~\ref{tab:params}. The result is mixed-unit: goods in dollars, waste in tonnes \citep{aguilarhernandez2018}.
 
 \textbf{Scope.} As CIC has confirmed, Phase~1 covers recycling and resource recovery, with a focus on regulated EPR and deposit-return systems. Activities are collection, sorting and processing, brokerage and trade of secondary materials, first end-market use, and safe management within regulated programs where recovery is not possible (pharmaceuticals, sharps, some hazardous products). Reuse, repair and remanufacturing are Phase~2 subjects; they get reserved rows so that Phase~2 can build on the same tables with its own method.
 
 \textbf{Stream disaggregation.} Recovery activity is hidden in waste management (NAICS 562), recyclable-material wholesalers (NAICS 4181) and the manufacturing industries that buy secondary materials \citep{ised562}. For each stream we create rows and columns for (1)~collection, (2)~sorting and processing, (3)~brokerage and trade, and (4)~end markets. Cost structures come from program reports and primary data; parent industries are rebalanced with generalized RAS so national and provincial totals still match Statistics Canada \citep{junius2003}, as in the US EPA recycling studies \citep{epa2016rei, epa2020rei}. Stream mappings and data sources are in \secref{sec:sectors}; the classification chain is in Annex~\ref{app:concord}.
+
+\textbf{Splitting aggregated costs.} Operators often report costs in broad categories (for example ``operating costs'') rather than by input. A reported category total $C^{c}_{k}$ for new activity $k$ is first split across the detailed inputs $i$ in that category using the baseline input shares of its parent industry $P$ in the same province:
+\begin{equation}
+z^{0}_{ik} = C^{c}_{k}\,\frac{z_{iP}}{\sum_{i'\in c} z_{i'P}}, \qquad i \in c .
+\label{eq:costsplit}
+\end{equation}
+Baseline shares are only a starting point. Inputs that are known separately (fuel, wages, depreciation from interviews, the Waste Management Industry Survey or EPA cost structures \citep{epa2020rei}) are fixed at their observed values, and the prior $z^{0}$ from \eqref{eq:costsplit} is then adjusted by generalized RAS so the new activity and its parent both match all known row and column totals while staying as close as possible to the prior \citep{junius2003, lindner2012}. This uses every piece of information available and falls back to parent shares only where nothing better exists; the spread between the two enters the uncertainty ranges (\secref{sec:uncert}).
+
+\begin{coltable}{Sources for the physical and functional model inputs (\textbf{Prim} = CIC datasets or our data request and interviews with PROs and operators).}{tab:params}
+\begin{tabularx}{\columnwidth}{@{} L{0.30} Y @{}}
+\toprule
+\textbf{Input} & \textbf{Proposed sources} \\
+\midrule
+Waste generation per unit of output, $\mathbf{G}$ (t/\$), by industry and province & Non-residential disposal and diversion by province \citep{statcandisposal, statcandiversion} divided by industry output \citep{statcan2026sut}; split by industry with ECCC and RECYC-QU\'EBEC waste characterization \citep{ecccwastechar, recycquebecbilan}; products placed on market from producer registries (RPRA, Federal Plastics Registry) \citep{rpradatacall, fpr} \\
+Household waste, $\mathbf{w}_f$ (t) & Residential disposal and diversion by province \citep{statcandisposal, statcandiversion}; municipal Datacall data \citep{rpradatacall} \\
+Tonnage by stream and province (collected, processed, marketed) & PRO and program annual reports (stream tables in \secref{sec:sectors}); \textbf{Prim}: CIC datasets and our PRO data request \\
+Recovery routes, $\mathbf{S}$ & PRO end-market and processor reports; diversion by material \citep{statcandiversion}; \textbf{Prim}: PRO data request \\
+Split of revenue, costs and jobs among collection, sorting and processing, brokerage and trade, end markets & PRO financial statements and cost studies by function (stream tables in \secref{sec:sectors}); municipal costs by function \citep{rpradatacall, statcanmunicipal}; Waste Management Industry Survey revenue by service \citep{statcanwms}; \textbf{Prim}: our data request, operator survey and interviews with PROs, collectors, processors and brokers; EPA cost structures as fallback \citep{epa2020rei} \\
+Input structure within each function & \textbf{Prim}: operator survey; Annual Survey of Manufacturing \citep{statcanasm}; parent-industry shares via \eqref{eq:costsplit} \\
+Prices, $\mathbf{p}$ & \secref{sec:price} \\
+Labour coefficients & \secref{sec:labour} \\
+\bottomrule
+\end{tabularx}
+\end{coltable}
 
 \subsection{Price vectors}
 \label{sec:price}
@@ -147,7 +195,7 @@ Recovered tonnes become purchases by end-market industries through a price vecto
 z^{rs}_{mj} = p^{r}_{m}\, q^{rs}_{mj},
 \label{eq:price}
 \end{equation}
-where $q$ is tonnes. Prices come from four sources, in order of priority:
+where $q$ is tonnes; \eqref{eq:price} is how every tonne in the physical layer of \eqref{eq:wio} becomes a dollar flow. Prices come from four sources, in order of priority:
 \begin{enumerate}\setlength\itemsep{0pt}
   \item \textbf{Prices actually received}, from CIC-secured datasets or operator data requests (confidential; aggregated before use).
   \item \textbf{Trade unit values}: export value $\div$ quantity for the relevant HS codes in the Canadian International Merchandise Trade database.
@@ -166,7 +214,7 @@ Money in recycling passes through several hands: producers pay fees to a PRO, th
 v_j = x_j - \textstyle\sum_i z_{ij} - m_j - t_j .
 \label{eq:va}
 \end{equation}
-The circular economy contribution to GDP is $\sum_{j\in K} v_j$ over the stream's activities $K$, the measure used by Eurostat for its circular economy indicator \citep{eurostat2023cei} and by the 2025 SNA \citep{sna2025}. Table~\ref{tab:dc-example} shows why: for one tonne of packaging, summed revenues are \$250, but only \$120 is new value.
+The circular economy contribution to GDP is $\sum_{j\in K} v_j$ from \eqref{eq:va} over the stream's activities $K$, the measure used by Eurostat for its circular economy indicator \citep{eurostat2023cei} and by the 2025 SNA \citep{sna2025}. Table~\ref{tab:dc-example} shows why: for one tonne of packaging, summed revenues are \$250, but applying \eqref{eq:va} shows only \$120 is new value.
 
 \begin{coltable}{Double-counting example: one tonne of packaging (illustrative \$).}{tab:dc-example}
 \begin{tabularx}{\columnwidth}{@{} L{0.34} r Y r @{}}
@@ -191,12 +239,12 @@ The \$130 gap is the \$90 passed between PRO, collector and MRF plus \$40 of pur
 \Delta \mathrm{GDP}_K = \mathbf{v}'\big[(\mathbf{I}-\mathbf{A})^{-1}\mathbf{f} - (\mathbf{I}-\bar{\mathbf{A}}_K)^{-1}\bar{\mathbf{f}}_K\big].
 \label{eq:he}
 \end{equation}
-Extractions do not add up when streams share suppliers. The national total is therefore taken from the joint extraction of all streams, and the interaction term
+Equation \eqref{eq:he} gives each stream's total contribution, but extractions do not add up when streams share suppliers. The national total is therefore taken from the joint extraction of all streams, and the interaction term
 \begin{equation}
 \Delta_{K\cap L} = \Delta_{K\cup L} - \Delta_K - \Delta_L
 \label{eq:interaction}
 \end{equation}
-is reported and allocated to streams in proportion to their own extractions, so stream results sum exactly to the national total \citep{temurshoev2014, dietzenbacher2019}. In the interprovincial model, extracting a stream in one province lets other provinces' supply respond through the trade coefficients, so each province's contribution is net of what other provinces would supply \citep{los2016}.
+from \eqref{eq:interaction} is reported and allocated to streams in proportion to their own extractions, so stream results sum exactly to the national total \citep{temurshoev2014, dietzenbacher2019}. In the interprovincial model, extracting a stream in one province lets other provinces' supply respond through the trade coefficients, so each province's contribution is net of what other provinces would supply \citep{los2016}.
 
 \textbf{Rule 4: only Canadian value added.} Imported inputs and foreign value added in imported secondary materials are excluded by using domestic coefficients in \eqref{eq:mrio}; exported material counts only the Canadian value added up to the border \citep{koopman2014, los2016}.
 
@@ -205,12 +253,12 @@ is reported and allocated to streams in proportion to their own extractions, so 
 \textstyle\sum_{k} \delta_{mk} = 1, \qquad \delta_{mk}\in\{0,1\},
 \label{eq:assign}
 \end{equation}
-and counted at the recycling input, not at every intermediate stage \citep{eu2025606, haupt2017}. A mass balance by stream and province checks it:
+and, under \eqref{eq:assign}, counted at the recycling input, not at every intermediate stage \citep{eu2025606, haupt2017}. A mass balance by stream and province checks it:
 \begin{equation}
 q^{\mathrm{coll}} = q^{\mathrm{rec,in}} + q^{\mathrm{exp}} + q^{\mathrm{res}} + \Delta s ,
 \label{eq:mass}
 \end{equation}
-where $q^{\mathrm{exp}}$ is unprocessed exports, $q^{\mathrm{res}}$ residue to disposal and $\Delta s$ stock change. The same assignment $\delta$ is used for avoided impacts (\secref{sec:env}), so a tonne diverted from landfill is credited once. Overlaps (batteries inside electronics, tires and batteries from end-of-life vehicles, farm plastics and packaging) follow the stream rules in \secref{sec:sectors}.
+where $q^{\mathrm{exp}}$ is unprocessed exports, $q^{\mathrm{res}}$ residue to disposal and $\Delta s$ stock change. The same assignment $\delta$ from \eqref{eq:assign} is used for avoided impacts (\secref{sec:env}), so a tonne diverted from landfill is credited once. Overlaps (batteries inside electronics, tires and batteries from end-of-life vehicles, farm plastics and packaging) follow the stream rules in \secref{sec:sectors}.
 
 \subsection{Labour income and employment}
 \label{sec:labour}
@@ -220,7 +268,7 @@ An employment and income satellite turns output into jobs, FTEs and labour incom
 \bm{\varepsilon} = \hat{\mathbf{l}}\,\mathbf{L}\mathbf{f}, \qquad \bm{\omega} = \hat{\mathbf{w}}\,\mathbf{L}\mathbf{f}.
 \label{eq:jobs}
 \end{equation}
-Coefficients for existing industries come from labour statistics consistent with the national accounts (36-10-0489; full- and part-time from 36-10-0676) \citep{statcan36100489}; FTEs are hours worked over standard annual hours. Coefficients for the new recovery activities come from primary data on employees, hours and payroll. Labour income includes mixed income of the self-employed, which matters for owner-operated haulers, depots and dismantlers. Because the model carries tonnes, jobs are also reported per 1,000 tonnes. We report gross jobs and, through a substitution scenario, net jobs after jobs that would otherwise exist in landfilling and virgin-material production \citep{epa2016rei}.
+In \eqref{eq:jobs}, $\mathbf{l}$ is jobs per \$ of output and $\mathbf{w}$ labour income per \$ of output. Coefficients for existing industries come from labour statistics consistent with the national accounts (36-10-0489; full- and part-time from 36-10-0676) \citep{statcan36100489}; FTEs are hours worked over standard annual hours. Coefficients for the new recovery activities come from primary data on employees, hours and payroll. Labour income includes mixed income of the self-employed, which matters for owner-operated haulers, depots and dismantlers. Because the model carries tonnes, jobs are also reported per 1,000 tonnes. We report gross jobs and, through a substitution scenario, net jobs after jobs that would otherwise exist in landfilling and virgin-material production \citep{epa2016rei}.
 
 \subsection{Module B: induced effects}
 \label{sec:moduleb}
@@ -230,15 +278,16 @@ Type~II multipliers assume new labour income is respent in fixed average shares,
 \mathbf{x} = (\mathbf{I}-\mathbf{A}-\mathbf{c}\mathbf{v}')^{-1}\mathbf{f},
 \label{eq:closure}
 \end{equation}
-\begin{equation*}
+\begin{equation}
 C^{r}_{i,t} = \alpha^{r}_{i} + \beta^{r}_{i} Y^{r}_{t} + \gamma_{i} p^{r}_{i,t} + \varepsilon^{r}_{i,t}, \qquad \beta^{r}_{i} = \beta_{i} + u^{r}_{i}.
-\end{equation*}
-The shares are estimated on a province-by-year panel (13 provinces and territories, 2010--2023) for 15--20 consumption groups. Provincial shares vary around a national mean (partial pooling), so small provinces and the territories borrow strength from the pool; the pooled mean group estimator is the fallback \citep{pesaran1999}. This is the household logic of the Klein--Goldberger tradition \citep{klein1955} inside a Leontief system. Induced effects are reported as a range: Type~II (upper bound) and the econometric closure (central estimate).
+\label{eq:consumption}
+\end{equation}
+In \eqref{eq:closure}, $\mathbf{c}$ holds the marginal budget shares $\beta^{r}_{i}$ estimated from \eqref{eq:consumption}, where $C$ is household spending on group $i$, $Y$ disposable income and $p$ relative prices. The shares are estimated on a province-by-year panel (13 provinces and territories, 2010--2023) for 15--20 consumption groups. Provincial shares vary around a national mean (partial pooling), so small provinces and the territories borrow strength from the pool; the pooled mean group estimator is the fallback \citep{pesaran1999}. This is the household logic of the Klein--Goldberger tradition \citep{klein1955} inside a Leontief system. Induced effects are reported as a range: Type~II (upper bound) and the econometric closure (central estimate).
 
 \subsection{Module C: scenarios (optional)}
 \label{sec:modulec}
 
-For packaging and printed paper (with plastics), electronics and batteries, the model is rolled forward annually to 2030, updating $\mathbf{S}$, stream cost structures and household consumption each year \citep{nakamura2018, donati2020}. Scenarios cover Ontario's full producer responsibility, Quebec's deposit expansion and recycled-content uptake, building on our scenario IO work \citep{prabhu2023re, prabhu2024ev, prabhu2025ethanol}. The RFP asks for 2023 estimates, so Module~C is priced and reported separately (\secref{sec:budget}). It is offered because 2023 sits inside Ontario's transition, captures few end-of-life EV batteries and predates the 2025 restructuring of lithium-ion recycling, while the decisions CIC's audiences face are forward-looking; freezing 2023 coefficients would misstate them.
+For packaging and printed paper (with plastics), electronics and batteries, the model is rolled forward annually to 2030, updating $\mathbf{S}$ in \eqref{eq:wio}, stream cost structures and the household shares in \eqref{eq:consumption} each year \citep{nakamura2018, donati2020}. Scenarios cover Ontario's full producer responsibility, Quebec's deposit expansion and recycled-content uptake, building on my scenario IO work \citep{prabhu2023re, prabhu2024ev, prabhu2025ethanol}. The RFP asks for 2023 estimates, so Module~C is priced and reported separately (\secref{sec:budget}). It is offered because 2023 sits inside Ontario's transition, captures few end-of-life EV batteries and predates the 2025 restructuring of lithium-ion recycling, while the decisions CIC's audiences face depend on projected conditions; freezing 2023 coefficients would misstate them.
 
 \subsection{Environmental extension and non-GDP value}
 \label{sec:env}
@@ -248,12 +297,22 @@ Every economic result has a matching environmental result from the same Leontief
 \mathbf{E} = \hat{\mathbf{e}}\,(\mathbf{I}-\tilde{\mathbf{A}})^{-1}\mathbf{f}, \qquad E^{\mathrm{tot}} = \mathbf{e}'(\mathbf{I}-\tilde{\mathbf{A}})^{-1}\mathbf{f},
 \label{eq:env}
 \end{equation}
-with $\mathbf{e}$ in t CO$_2$e per dollar for goods and per tonne for treatment. Avoided emissions and virgin materials are measured against a counterfactual in which recovered waste goes to disposal ($\mathbf{S}^{0}$) and end markets use primary inputs ($\tilde{\mathbf{A}}^{0}$):
+with $\mathbf{e}$ in t CO$_2$e per dollar for goods and per tonne for treatment; \eqref{eq:env} uses the same inverse as \eqref{eq:wioinv}. Avoided emissions and virgin materials are measured against a counterfactual in which recovered waste goes to disposal ($\mathbf{S}^{0}$) and end markets use primary inputs ($\tilde{\mathbf{A}}^{0}$):
 \begin{equation}
 \Delta E = \mathbf{e}'\big[(\mathbf{I}-\tilde{\mathbf{A}}^{0})^{-1}\mathbf{f}^{0} - (\mathbf{I}-\tilde{\mathbf{A}})^{-1}\mathbf{f}\big],
 \label{eq:avoided}
 \end{equation}
-and likewise $\Delta M$ with a material-use vector $\mathbf{m}$. Each recycled tonne replaces $\sigma\le1$ tonnes of primary material \citep{vadenbo2017}; processes too specific for the accounts are added in a hybrid IO-LCA layer \citep{prabhu2023re, prabhu2022pv}. Avoided disposal is $\mathbf{1}'(\mathbf{S}^{0}-\mathbf{S})\mathbf{w}$ for landfill and incineration routes. All are reported by stream and province, never added to GDP. The extension follows the System of Environmental-Economic Accounting \citep{un2014seea}, so the physical and monetary accounts built here can later support natural capital or environmentally adjusted (``green'') GDP studies; those would need separate depletion, degradation and valuation accounts, and avoided emissions or resource benefits cannot simply be added to conventional GDP.
+and likewise $\Delta M$ with a material-use vector $\mathbf{m}$. The counterfactual coefficients $\tilde{\mathbf{A}}^{0}$ in \eqref{eq:avoided} are built by moving each end market's use of recycled material $r$ back to the primary material $p$ it replaces:
+\begin{equation}
+\tilde{a}^{0}_{pj} = \tilde{a}_{pj} + \sigma_{rp}\,\pi_{p}\,\tilde{a}_{rj}, \qquad \tilde{a}^{0}_{rj} = 0, \qquad 0 < \sigma_{rp} \le 1,
+\label{eq:subst}
+\end{equation}
+where $\tilde{a}_{rj}$ is tonnes of recycled material per dollar of output of industry $j$, $\pi_{p}$ is the price of the primary material (\$/t), and $\sigma_{rp}$ is the substitution ratio: tonnes of primary material displaced per tonne of recycled material. It is below one when quality losses or downcycling mean recycled material does not replace primary material tonne for tonne \citep{vadenbo2017}; values by material come from the literature and the price-quality evidence in \secref{sec:price}, and are varied in the uncertainty analysis. Processes too specific for the accounts are added in a hybrid IO-LCA layer \citep{prabhu2023re, prabhu2022pv}. Avoided disposal for landfill and incineration routes is
+\begin{equation}
+\Delta D = \mathbf{1}'(\mathbf{S}^{0}-\mathbf{S})\,\mathbf{w},
+\label{eq:disposal}
+\end{equation}
+where $\mathbf{w}$ is total waste generated, from \eqref{eq:wio}. Results from \eqref{eq:avoided}, \eqref{eq:subst} and \eqref{eq:disposal} are reported by stream and province, never added to GDP. The extension follows the System of Environmental-Economic Accounting \citep{un2014seea}, so the physical and monetary accounts built here can later support natural capital or environmentally adjusted (``green'') GDP studies; those would need separate depletion, degradation and valuation accounts, and avoided emissions or resource benefits cannot simply be added to conventional GDP.
 
 \subsection{Uncertainty and data quality}
 \label{sec:uncert}
@@ -328,7 +387,7 @@ Program coverage by province & ECCC, Inventory of recycling programs in Canada \
 \subsection{Stream i: Packaging and printed paper, EPR and deposit-return}
 \label{sec:s-ppp}
 
-\textbf{Why it matters.} This is Canada's largest and most mature stewardship stream, CIC's first priority, and it is being rebuilt. Ontario's Blue Box became fully producer-run on January 1, 2026; British Columbia has run packaging EPR since 2014, collecting about 201,000 net tonnes in 2023 at a 79.6\% recovery rate \citep{recyclebc2023}; Alberta and Quebec began rollouts in 2025. Quebec extended deposits to plastic beverage containers of 100~mL to 2~L in March 2025, with glass and multilayer containers due in March 2027. These reforms move hundreds of millions of dollars a year from municipalities to producers and PROs. Internationally, the EU's Packaging and Packaging Waste Regulation sets EU-wide recycling targets and requires deposit-return systems for single-use plastic bottles and metal beverage cans \citep{ppwr2025}, so Canadian producers face similar obligations at home and abroad. \emph{Research gap:} there is no consistent national estimate of the jobs and GDP the Canadian system supports; the Canadian precedent is the 2008 study of BC's Recycling Regulation \citep{gardner2008}, and the international precedents are the US EPA studies \citep{epa2016rei, epa2020rei}. This stream is where an updated, interprovincial estimate is most needed, and why we model it first.
+\textbf{Why it matters.} This is Canada's largest and most mature stewardship stream, CIC's first priority, and it is being rebuilt. Ontario's Blue Box became fully producer-run on January 1, 2026; British Columbia has run packaging EPR since 2014, collecting about 201,000 net tonnes in 2023 at a 79.6\% recovery rate \citep{recyclebc2023}; Alberta and Quebec began rollouts in 2025. Quebec extended deposits to plastic beverage containers of 100~mL to 2~L in March 2025, with glass and multilayer containers due in March 2027. These reforms move hundreds of millions of dollars a year from municipalities to producers and PROs. Internationally, the EU's Packaging and Packaging Waste Regulation sets EU-wide recycling targets and requires deposit-return systems for single-use plastic bottles and metal beverage cans \citep{ppwr2025}, so Canadian producers face similar obligations at home and abroad. \emph{Research gap:} there is no consistent national estimate of the jobs and GDP supported by Canada's packaging and printed paper EPR programs and beverage-container deposit-return systems; the Canadian precedent is the 2008 study of BC's Recycling Regulation \citep{gardner2008}, and the international precedents are the US EPA studies \citep{epa2016rei, epa2020rei}. This stream is where an updated, interprovincial estimate is most needed, and why we model it first.
 
 \textbf{Why an input-output circular economy approach fits.} The value of packaging recovery depends on where bales are sold. In 2023, 73\% of Recycle BC's marketed material went to North American end markets and almost all the remaining 27\% was paper sent to Asia because North American mill capacity is limited \citep{recyclebc2023}; in 2024, only 43\% of its marketed material stayed in Canada, while more than 99\% of its plastic was processed in BC \citep{recyclebc2024}. Fibre therefore leaves the province (and often the country), while plastic value added stays in BC. A model that follows interprovincial and international trade attributes each correctly (\secref{sec:base}); the mixed-unit model splits fees, service revenues, deposits and bale sales so that none is counted twice (\secref{sec:dc}).
 
@@ -413,9 +472,9 @@ Reprocessor costs, jobs, prices & Reprocessors: CIC datasets or our request; ASM
 
 \emph{International context.} Global e-waste reached 62~Mt in 2022, of which 22.3\% was formally collected and recycled (42.8\% in Europe); it contained US\$91 billion of metals, of which US\$28 billion was recovered \citep{itu2024ewaste}. E-waste also carries rare earths and specialty metals: China accounted for 91\% of magnet rare-earth refining and 94\% of sintered magnet production in 2024 \citep{iea2025cm}, while conventional hard-drive shredding can recover most of the mass yet lose the rare earths entirely \citep{habib2015}.
 
-\emph{Data centres: an emerging source.} Cloud computing and artificial intelligence are adding a new, concentrated source of e-waste. Canada ranks eighth in installed and second in planned data-centre capacity (22.2~GW planned), with about 92\% of planned capacity in Alberta \citep{swanson2026dc}. Our own environmentally extended inter-country input-output analysis estimates that servers installed in Canadian data centres by 2030 (2.5~GW of IT capacity, at 17.8~t of server mass per MW) embody 44.8~kt of future e-waste \citep{swanson2026dc}. Globally, AI servers could generate 131--224.8~kt of e-waste a year by 2030 \citep{devriesgao2026}, revising down an earlier projection of 1.2--5.0~Mt cumulative over 2020--2030 \citep{wang2024ai}; hardware lifetime assumptions alone can change server footprint estimates by up to 40\% \citep{xiao2025}. \emph{Research gap:} no Canadian estimate links this server turnover to the domestic recovery system, its jobs and its processing capacity. This is why we treat ICI and data-centre equipment as a distinct generating sector in this stream.
+\emph{Data centres: an emerging source.} Cloud computing and artificial intelligence are adding a new, concentrated source of e-waste. Canada ranks eighth in installed and second in planned data-centre capacity (22.2~GW planned), with about 92\% of planned capacity in Alberta \citep{swanson2026dc}. My environmentally extended inter-country input-output analysis with Carl Swanson estimates that servers installed in Canadian data centres by 2030 (2.5~GW of IT capacity, at 17.8~t of server mass per MW) embody 44.8~kt of future e-waste \citep{swanson2026dc}. Globally, AI servers could generate 131--224.8~kt of e-waste a year by 2030 \citep{devriesgao2026}, revising down an earlier projection of 1.2--5.0~Mt cumulative over 2020--2030 \citep{wang2024ai}; hardware lifetime assumptions alone can change server footprint estimates by up to 40\% \citep{xiao2025}. \emph{Research gap:} no Canadian estimate links this server turnover to the domestic recovery system, its jobs and its processing capacity. This is why we treat ICI and data-centre equipment as a distinct generating sector in this stream.
 
-\textbf{Why an input-output circular economy approach fits.} Collection and dismantling happen in every province, but copper and precious-metal smelting of e-scrap is concentrated in one plant: Glencore's Horne Smelter in Rouyn-Noranda, Quebec, is the only Canadian outlet for smelting end-of-life electronics and processes about 110,000~t of recycled material a year, with refining at the CCR refinery in Montr\'eal-Est \citep{glencorehorne}. Circuit boards dismantled in British Columbia or Alberta therefore create smelting and refining value added in Quebec, which only an interprovincial model attributes correctly (\secref{sec:base}). Facility data show that refurbishment and copper-bearing fractions earn most revenue while leaded-glass treatment is a cost \citep{tutton2022}, the problem \citet{choi2011} addressed with an input-output model with environmental accounts. The team's work on end-of-life solar panels and data-centre supply chains extends to these emerging categories \citep{prabhu2022pv, swanson2026dc}.
+\textbf{Why an input-output circular economy approach fits.} Collection and dismantling happen in every province, but copper and precious-metal smelting of e-scrap is concentrated in one plant: Glencore's Horne Smelter in Rouyn-Noranda, Quebec, is the only Canadian outlet for smelting end-of-life electronics and processes about 110,000~t of recycled material a year, with refining at the CCR refinery in Montr\'eal-Est \citep{glencorehorne}. Circuit boards dismantled in British Columbia or Alberta therefore create smelting and refining value added in Quebec, which only an interprovincial model attributes correctly (\secref{sec:base}). Facility data show that refurbishment and copper-bearing fractions earn most revenue while leaded-glass treatment is a cost \citep{tutton2022}, the problem \citet{choi2011} addressed with an input-output model with environmental accounts. My work on end-of-life solar panels and data-centre supply chains extends to these emerging categories \citep{prabhu2022pv, swanson2026dc}.
 
 \begin{coltable}{Electronics: functions, NAICS and products.}{tab:map-weee}
 \begin{tabularx}{\columnwidth}{@{} L{0.27} L{0.33} Y @{}}
@@ -458,7 +517,7 @@ Exports of e-scrap & ECCC cross-border permits \citep{sor2021}; trade HS 8549 \c
 
 \textbf{Why it matters.} Two-thirds of Canadian households kept used batteries in 2021, and about one in five of those put them in the garbage \citep{statcan2022hazardous}; Call2Recycle, Appel \`a Recycler \citep{call2recycle} and Ontario's O.~Reg.~30/20 \citep{ontario2020batteries} exist to close that gap, beside a mature market-driven loop for lead-acid batteries. In British Columbia, Call2Recycle collected 954,574~kg in 2023, a 40\% recovery rate \citep{c2rbc2023}. Lithium-ion has raised the stakes: governments have committed tens of billions of dollars to EV battery supply chains, yet end-of-life rules for EV batteries are essentially absent in North America \citep{winfield2023}. Recovered batteries yield nickel, cobalt and manganese sulphates and lithium carbonate for cathode plants \citep{gonzales2023, beaudet2020}. The industry is thin and volatile: Li-Cycle entered creditor protection in May 2025 and was sold to Glencore that August \citep{torys2025licycle}.
 
-\textbf{Why an input-output circular economy approach fits.} Most value sits downstream of collection, in refining black mass and smelting lead \citep{beaudet2020, gonzales2023}. Battery recycling plants operate only in British Columbia, Ontario and Quebec \citep{kelleher2023}; lead-acid batteries are recycled mainly at two plants in Ontario and Quebec \citep{rpn_terrapure}; Atlantic batteries are sorted in Quebec \citep{recyclingtoday2024quantum}; and Call2Recycle ships batteries by chemistry to contracted processors, including across provincial lines \citep{call2recycle2026news}, movements tracked under federal rules \citep{sor2021}. Collection jobs stay where batteries are used, while processing value added accrues mainly in Ontario and Quebec; only an interprovincial model attributes each correctly. The work builds on the team's input-output analysis of the EV value chain \citep{prabhu2024ev}.
+\textbf{Why an input-output circular economy approach fits.} Most value sits downstream of collection, in refining black mass and smelting lead \citep{beaudet2020, gonzales2023}. Battery recycling plants operate only in British Columbia, Ontario and Quebec \citep{kelleher2023}; lead-acid batteries are recycled mainly at two plants in Ontario and Quebec \citep{rpn_terrapure}; Atlantic batteries are sorted in Quebec \citep{recyclingtoday2024quantum}; and Call2Recycle ships batteries by chemistry to contracted processors, including across provincial lines \citep{call2recycle2026news}, movements tracked under federal rules \citep{sor2021}. Collection jobs stay where batteries are used, while processing value added accrues mainly in Ontario and Quebec; only an interprovincial model attributes each correctly. The work builds on my input-output analysis of the EV value chain \citep{prabhu2024ev}.
 
 \begin{coltable}{Batteries: functions, NAICS and products.}{tab:map-batt}
 \begin{tabularx}{\columnwidth}{@{} L{0.27} L{0.33} Y @{}}
@@ -661,7 +720,7 @@ Steel end market & ASM for 331110 \citep{statcanasm}; EAF mill list \citep{eccst
 
 \textbf{Why it matters.} Agricultural stewardship spans three pillars: recovery of manufactured farm inputs; recovery of biological resources and nutrients (manure, residues, biogas); and ecosystem stewardship. Phase~1 accounts in detail for the first and maps the other two only. Canadian farms generate about 61,750~t of agricultural plastic a year, more than half in the Prairies, and only a small share has been collected \citep{cleanfarms2021}. Cleanfarms collected 9.2 million kg in 2023 and 10.1 million kg in 2024; three-year collection rates reached 81\% for small containers and 62\% for bulk containers, and Saskatchewan's grain-bag EPR program reached 69\% \citep{cleanfarms2024, cleanfarms2024ar}. In 2024, Saskatchewan collected 1,770~t of grain bags, Quebec 2,300~t of film and twine and 733~t of maple tubing, and Alberta 1,480~t of agricultural plastics \citep{cleanfarms2024ar}. Saskatchewan regulates grain-bag stewardship under its Agricultural Packaging Product Waste Stewardship Regulations, with a fee of \$0.25/kg on grain bags sold \citep{cleanfarmssk2021}; Manitoba regulates grain bags and baler twine; Quebec and Prince Edward Island completed their first full year of permanent EPR in 2024; and Alberta ran a pilot \citep{cleanfarms2024ar}. Globally, agriculture, fisheries and forestry used 12.5~Mt of plastics in 2019 \citep{fao2021}; France's A.D.I.VALOR recycled over 90\% of the agricultural plastics and packaging it collected in 2024, 55\% of it processed domestically \citep{adivalor2025}, and Ireland collected 42,584~t of farm film and recycled 39,889~t \citep{iffpg2025}. \emph{Research gap:} the economic footprint of Canadian farm-plastic recovery, and how much processing stays in Canada, has not been estimated.
 
-\textbf{Why an input-output circular economy approach fits.} Farm recovery links agriculture, retail collection sites, plastics reprocessing and rural transport across provinces. Grain bags collected in Saskatchewan and Alberta are shipped to a recycling plant in Bashaw, Alberta, which pelletizes about 14,000 bags a year \citep{producerbashaw}; Saskatchewan's collection jobs therefore support Alberta reprocessing value added. The team's Canadian input-output and bioenergy work for Agriculture and Agri-Food Canada, Natural Resources Canada and BioFuelNet is directly relevant \citep{mukhopadhyay2011ethanol, mukhopadhyay2017biofuel}, and the model's modular structure allows nutrient-recovery blocks to be added later.
+\textbf{Why an input-output circular economy approach fits.} Farm recovery links agriculture, retail collection sites, plastics reprocessing and rural transport across provinces. Grain bags collected in Saskatchewan and Alberta are shipped to a recycling plant in Bashaw, Alberta, which pelletizes about 14,000 bags a year \citep{producerbashaw}; Saskatchewan's collection jobs therefore support Alberta reprocessing value added. My Canadian input-output and bioenergy work for Agriculture and Agri-Food Canada, Natural Resources Canada and BioFuelNet is directly relevant \citep{mukhopadhyay2011ethanol, mukhopadhyay2017biofuel}, and the model's modular structure allows nutrient-recovery blocks to be added later.
 
 \begin{coltable}{Agricultural stewardship: functions, NAICS and products.}{tab:map-ag}
 \begin{tabularx}{\columnwidth}{@{} L{0.27} L{0.33} Y @{}}
@@ -710,7 +769,7 @@ Program context & AAFC, Sustainable Canadian Agricultural Partnership \citep{aaf
 \end{itemize}
 Internationally, the EU's revised Waste Framework Directive sets binding 2030 targets to cut food waste by 10\% in processing and manufacturing and by 30\% per capita in retail and consumption \citep{eu2025wfd}; Australian environmentally extended waste input-output studies compare food rescue, composting and digestion with landfill \citep{reynolds2015}. \emph{Research gap:} food rescue has no market transaction and is invisible in Canada's accounts; no Canadian study has valued rescue and organics recovery together across provinces.
 
-\textbf{Why an input-output circular economy approach fits.} Rescued food crosses provincial lines at scale: Food Banks Canada's National Food Sharing System distributes large donations across provinces in proportion to population and poverty \citep{fbcnfss}, and food banks in British Columbia and Saskatchewan exchanged more than 50,000~lb of food in one recent two-way shipment \citep{gvfb2026}. Organics processing capacity is uneven, and Canadian digestion research identifies feedstock quality, biogas yield and contracting as constraints \citep{norouzi2022}. Input-output studies model food loss reduction as a change in final demand that ripples up the supply chain \citep{read2020, osei2023}; the waste input-output model adds composting and digestion as treatment sectors with outputs (compost, biogas), and the team's bioenergy and food-versus-fuel work brings the energy link \citep{prabhu2025ethanol}.
+\textbf{Why an input-output circular economy approach fits.} Rescued food crosses provincial lines at scale: Food Banks Canada's National Food Sharing System distributes large donations across provinces in proportion to population and poverty \citep{fbcnfss}, and food banks in British Columbia and Saskatchewan exchanged more than 50,000~lb of food in one recent two-way shipment \citep{gvfb2026}. Organics processing capacity is uneven, and Canadian digestion research identifies feedstock quality, biogas yield and contracting as constraints \citep{norouzi2022}. Input-output studies model food loss reduction as a change in final demand that ripples up the supply chain \citep{read2020, osei2023}; the waste input-output model adds composting and digestion as treatment sectors with outputs (compost, biogas), and my bioenergy and food-versus-fuel work brings the energy link \citep{prabhu2025ethanol}.
 
 \begin{coltable}{Food salvage and organics: functions, NAICS and products.}{tab:map-org}
 \begin{tabularx}{\columnwidth}{@{} L{0.27} L{0.33} Y @{}}

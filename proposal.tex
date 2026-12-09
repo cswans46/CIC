@@ -1,0 +1,319 @@
+\documentclass[10pt]{article}
+\usepackage[utf8]{inputenc}
+\usepackage{url}
+\usepackage{hyperref}
+\usepackage{xurl} % lets long URLs in the bibliography break across lines
+\usepackage{amsmath}
+\usepackage{amsfonts}
+\usepackage{amssymb}
+\usepackage{graphicx}
+\usepackage{float}
+\usepackage{lipsum}
+\usepackage{multicol}
+\usepackage{xcolor}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{array}
+\usepackage[numbers,square]{natbib}
+\usepackage[font=small]{caption}
+\addtolength{\abovecaptionskip}{-3mm}
+\addtolength{\textfloatsep}{-5mm}
+\setlength\columnsep{20pt}
+
+\usepackage[a4paper,left=1.50cm, right=1.50cm, top=1.50cm, bottom=1.50cm]{geometry}
+
+\author{}
+
+\begin{document}
+	
+\begingroup
+\renewcommand{\thefootnote}{\fnsymbol{footnote}}
+\begin{center}
+	{\Large \textbf{Proposal: Economic Value of Canada's Circular Economy---Phase 1}}\\
+	\vspace{1em}
+	{\large Kakali Mukhopadhyay\footnotemark[1] and Carl Swanson\footnotemark[2]}\\
+\end{center}
+\footnotetext[1]{McGill University, Montr\'{e}al, Qu\'{e}bec, Canada.}
+\footnotetext[2]{Environment and Climate Change Canada, Gatineau, Qu\'{e}bec, Canada.}
+\endgroup
+\setcounter{footnote}{0} % body footnotes restart at 1
+
+\begin{table}[htbp]
+  \centering
+  \small
+  \caption{Compliance matrix: RFP Section~9 proposal requirements}
+  \label{tab:compliance-matrix}
+  \renewcommand{\arraystretch}{1.25}
+  \begin{tabularx}{\textwidth}{@{} c >{\raggedright\arraybackslash}X >{\raggedright\arraybackslash}p{0.36\textwidth} @{}}
+    \toprule
+    \textbf{Item} & \textbf{Requirement} & \textbf{Where it appears} \\
+    \midrule
+    i    & Executive summary and understanding of the assignment
+         & Shared executive summary; abstract part~3 \\
+    ii   & Methodology: models, datasets, classification and mapping
+         & Shared methods overview; abstract part~4 \\
+    iii  & Data collection, validation, confidentiality, security, double-counting
+         & Shared data protocol; abstract part~5 \\
+    iv   & Work plan, schedule, team allocation
+         & Shared work plan section \\
+    v    & Key personnel and biographies
+         & Shared section \\
+    vi   & Three relevant project examples
+         & Shared section \\
+    vii  & Proprietary models, licences, restrictions on CIC use
+         & Shared section; abstract part~8 if stream-specific \\
+    viii & Risk register
+         & Master register; abstract part~6 \\
+    ix   & Budget by stream, task and team member; fixed vs.\ incremental
+         & Budget summary; abstract part~7 \\
+    x    & Conflicts of interest and mitigation
+         & Shared section; abstract part~8 if stream-specific \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+\section*{Executive Summary}
+\section*{Key Personnel and Biographies}
+\section*{Three Project Examples}
+\section*{Conflicts of interest and mitigation}
+\section*{Budget summary: shared fixed costs, taxes and disbursements}
+\section*{Risk register}
+\section*{Work plan, schedule, team allocation}
+\raggedcolumns % stops multicol stretching vertical space
+\begin{multicols*}{2}
+\section{Packaging and printed paper EPR and deposit-return systems}
+\subsection{Why this stream matters: economic footprint, recovery performance, policy status}
+\subsection{Why an input-output circular economy approach fits this stream}
+\subsection{Understanding of the assignment for this stream}
+\subsection{Methodology: model, datasets, classification and mapping}
+\subsection{Data collection, validation, confidentiality, security and double-counting}
+\subsection{Stream-specific risks and mitigations}
+\subsection{Stream budget: incremental cost, plus any stream-specific fixed cost}
+\subsection{Deliverables and stream-specific notes on licences or conflicts}
+\section{Waste electrical and electronic equipment (WEEE), including IT/telecommunications and audio-visual equipment}
+\subsection{Why this stream matters: economic footprint, recovery performance, policy status}
+\subsection{Why an input-output circular economy approach fits this stream}
+\subsection{Understanding of the assignment for this stream}
+\subsection{Methodology: model, datasets, classification and mapping}
+\subsection{Data collection, validation, confidentiality, security and double-counting}
+\subsection{Stream-specific risks and mitigations}
+\subsection{Stream budget: incremental cost, plus any stream-specific fixed cost}
+\subsection{Deliverables and stream-specific notes on licences or conflicts}
+\section{Batteries}
+\label{sec:batteries}
+
+\subsection{Why this stream matters: economic footprint, recovery performance, policy status}
+
+Two-thirds of Canadian households kept used batteries in 2021, and about one in five of those put them in the garbage \citep{statcan2022hazardous}; Call2Recycle, Appel \`a Recycler \citep{call2recycle} and Ontario's O.~Reg.~30/20 \citep{ontario2020batteries} exist to close that gap, alongside a mature, market-driven loop for lead-acid batteries. Lithium-ion has changed the stakes. Governments have committed tens of billions of dollars to EV battery supply chains, yet end-of-life rules for EV batteries are essentially absent in North America \citep{winfield2023}. Recovered batteries yield nickel, cobalt and manganese sulphates and lithium carbonate for cathode plants \citep{gonzales2023, beaudet2020}, tying recovery to Canada's critical minerals strategy. The industry is thin and volatile: Li-Cycle entered creditor protection in May 2025 and was sold to Glencore that August \citep{torys2025licycle}.
+
+\subsection{Why an input-output circular economy approach fits this stream}
+
+Most value sits downstream of collection, in refining black mass and smelting lead \citep{beaudet2020, gonzales2023}, so program spending alone misses most of it. An input-output model follows each stage and its suppliers \citep{miller2009, nakamura2002}; a multi-regional version is needed because collection and processing happen in different provinces. Battery recycling plants operate only in British Columbia, Ontario and Quebec \citep{kelleher2023}; lead-acid batteries are recycled mainly at two plants in Ontario and Quebec \citep{rpn_terrapure}; Atlantic batteries are sorted in Quebec \citep{recyclingtoday2024quantum}; and Call2Recycle ships batteries by chemistry to contracted processors, including across provincial lines \citep{call2recycle2026news}, movements tracked under federal rules \citep{sor2021}. Collection jobs therefore stay where batteries are used, while processing value added accrues mainly in Ontario and Quebec; only an interprovincial model attributes each correctly. A mixed-unit model reports jobs and GDP per tonne by chemistry \citep{nakamura2002, lenzen2014}. The work builds on my input-output analysis of the EV value chain \citep{prabhu2024ev} and my hybrid IO-LCA method for avoided virgin-metal and GHG benefits \citep{prabhu2023re}, reported separately from GDP.
+
+\subsection{Understanding of the assignment for this stream}
+
+For 2023 we estimate output, GDP, jobs and FTEs, labour income and taxes, nationally and by province and territory; direct, indirect and induced; by function and, where data allow, by chemistry (lead-acid, lithium-ion, nickel-based, primary). End-of-life batteries from households, businesses and vehicles are in scope. Manufacturing scrap, a large share of current recycler feedstock \citep{mccarthy2025licycle}, is not end-of-life material and is reported as a memo item.
+
+\subsection{Methodology: model, datasets, classification and mapping}
+
+We build a multi-regional, environmentally extended waste input-output model from Statistics Canada's 2023 provincial supply and use tables \citep{statcan2026sut} and interprovincial trade flows \citep{statcan2024tradeflows}, benchmarked to the 2022 provincial tables and multipliers \citep{statcan2025pio, statcan2025multipliers}. The waste input-output form \citep{nakamura2002}, in supply-use format \citep{lenzen2014}, is a standard circular economy tool \citep{aguilarhernandez2018, donati2020, choi2011}. Battery recovery is not a NAICS industry \citep{ised562}, so we split it out by function (Table~\ref{tab:batteries-mapping}), rebalancing parent industries with generalized RAS \citep{junius2003}, following the US EPA's recycling studies \citep{epa2016rei}.
+
+\begin{center}
+  \begin{minipage}{\columnwidth}
+  \scriptsize
+  \setlength{\tabcolsep}{3pt}
+  \captionof{table}{Battery functions, NAICS and key data.}
+  \label{tab:batteries-mapping}
+  \begin{tabularx}{\columnwidth}{@{} >{\raggedright\arraybackslash}p{0.25\columnwidth} >{\raggedright\arraybackslash}p{0.27\columnwidth} >{\raggedright\arraybackslash}X @{}}
+    \toprule
+    \textbf{Function} & \textbf{NAICS} & \textbf{Key data} \\
+    \midrule
+    Collection, consolidation & 562110, 562920; retail & Call2Recycle, Appel \`a Recycler; RPRA hauler reports \\
+    Sorting, brokerage & 562920, 418190 & Operator data requests \\
+    Black mass processing & 562920 or 331410 & RPRA processor reports; interviews \\
+    Refining, secondary lead & 331410; inorganic chemicals & ASM (16-10-0117); \citep{gonzales2023} \\
+    End markets & 335910; cathode plants & ASM; trade data, HS 8549 \\
+    \bottomrule
+  \end{tabularx}
+  \end{minipage}
+\end{center}
+
+\begin{itemize}\setlength\itemsep{0pt}
+  \item \textbf{Physical layer.} Tonnes by chemistry and province from program reports and O.~Reg.~30/20 hauler and processor reports \citep{ontario2020batteries}; cost per tonne sets inputs; a price vector by chemistry converts tonnes to purchases \citep{nakamura2007, cimpan2021, aguilarhernandez2018}. Prices come, in order of priority, from processor-reported prices, trade unit values (value $\div$ quantity, HS 8549), program material revenue and, for black mass, metal content $\times$ metal price $\times$ payable share; disagreements enter the uncertainty ranges.
+  \item \textbf{Jobs and labour income.} Statistics Canada labour statistics \citep{statcan36100489} and operator data; jobs, FTEs and jobs per 1,000 tonnes; gross and net jobs \citep{epa2016rei}.
+  \item \textbf{Induced effects.} Type II multipliers overstate induced effects and vary with method \citep{west1995, emontsholley2021}, so we also estimate province-specific consumption shares on a 2010--2023 panel \citep{rey1998, rey2000, miyazawa1976, pesaran1999}, reporting a range.
+  \item \textbf{Environmental extension.} Embodied emissions $E=\mathbf{e}'(\mathbf{I}-\tilde{\mathbf{A}})^{-1}\mathbf{f}$, with $\mathbf{e}$ from Statistics Canada's GHG account by industry and province \citep{statcan2025ghg} and per-tonne intensities for treatment and recovery; avoided GHG and virgin metals against a disposal-and-primary-input counterfactual with substitution ratio $\sigma\le1$ \citep{vadenbo2017, prabhu2023re}, reported separately from GDP.
+  \item \textbf{Scenario (optional extension).} The RFP asks only for 2023 estimates, but 2023 captures few end-of-life EV batteries and predates the 2025 restructuring, while the key policy choice, refining black mass in Canada or exporting it, is forward-looking. A recursive projection to 2030 updates chemistry mix, return volumes, routing, costs and consumption each year rather than freezing 2023 coefficients \citep{nakamura2018, donati2020, prabhu2024ev}. It is priced and reported separately from the 2023 results and supports the RFP's aim of an extendable method.
+  \item \textbf{Uncertainty and software.} Pedigree-scored inputs \citep{weidema1996}, Monte Carlo 90\% ranges \citep{lenzen2010uncertainty}; open-source Python with pymrio \citep{stadler2021}.
+\end{itemize}
+
+\subsection{Data collection, validation, confidentiality, security and double-counting}
+\label{sec:batteries-data}
+
+Data come from Call2Recycle, Appel \`a Recycler, RPRA, processors and smelters (with interviews) and ECCC cross-border permits \citep{sor2021}. Validation is a chemistry-by-province mass balance (supplied with lifetime lags, collected, processed, exported, residual), counting tonnes at the recycling input rather than at collection \citep{haupt2017, eu2025606}. Operator data (firm-level tonnes, revenues, costs, prices and employment) are received under non-disclosure agreements, stored on encrypted, access-controlled, non-government systems, open only to team members named in those agreements, and destroyed or returned at project end. Results are published only where at least three entities contribute and none dominates, so processing results will be national. Double-counting rules are in Table~\ref{tab:batteries-dc}.
+
+\begin{center}
+  \begin{minipage}{\columnwidth}
+  \scriptsize
+  \setlength{\tabcolsep}{3pt}
+  \captionof{table}{Double-counting risks, rules and supporting literature.}
+  \label{tab:batteries-dc}
+  \begin{tabularx}{\columnwidth}{@{} >{\raggedright\arraybackslash}p{0.30\columnwidth} >{\raggedright\arraybackslash}X >{\raggedright\arraybackslash}p{0.13\columnwidth} @{}}
+    \toprule
+    \textbf{Risk} & \textbf{Rule} & \textbf{Basis} \\
+    \midrule
+    Fees, service revenues and material sales summed as output & Count value added once per stage; producer fees treated as purchases of collection and processing services & \citep{koopman2014, sna2025, epa2016rei} \\
+    Stream total overstated by shared supply chains & Measure the stream's contribution by hypothetical extraction, with explicit interprovincial and import replacement & \citep{los2016, dietzenbacher2013, dietzenbacher2019} \\
+    Batteries from electronics counted twice & Electronics collection and dismantling stay in WEEE; battery processing counted here; tonnes tagged by origin & \citep{nakamura2002, eu2025606} \\
+    Batteries from end-of-life vehicles & Counted here, not under automotive recovery & \citep{nakamura2002} \\
+    Black mass counted at several stages & Count tonnes at recycling input; intermediate fractions not re-counted & \citep{eu2025606, haupt2017} \\
+    Imported or exported material & Only Canadian value added counted; imported black mass refined here is processing, not collection & \citep{los2016, koopman2014} \\
+    \bottomrule
+  \end{tabularx}
+  \end{minipage}
+\end{center}
+
+\subsection{Deliverables and stream-specific notes on licences or conflicts}
+
+Battery deliverables: mapping and double-counting rules in the interim methodology report; preliminary and final national and provincial results by function and chemistry; dashboard-ready tables; non-GDP results reported separately; the 2030 EV scenario; and the stream's inputs, code and documentation in the final dataset and technical appendix. Code is open source; operator data stay with providers, and only the aggregated inputs needed to reproduce results are transferred.
+
+\textbf{Conflict of interest.} Carl Swanson and Alexander Crooks are employed by Environment and Climate Change Canada (ECCC), which issues the cross-border permits that cover waste battery shipments \citep{sor2021}. \emph{Funding:} both participate in a personal capacity, each subject to approval under ECCC's code of values and ethics and the federal Policy on Conflict of Interest and Post-Employment; no ECCC funds, time, systems or non-public information are used, and ECCC data are obtained only through public or access-to-information channels. \emph{Data:} battery operators may be regulated by ECCC, so each non-disclosure agreement names everyone with access and discloses both employees' ECCC employment; firm-level data stay on non-government systems, are never shared with ECCC, and, where an operator asks, are handled only by A.~Bacakli under K.~Mukhopadhyay's supervision, with K.~Mukhopadhyay as backup and C.~Swanson and A.~Crooks using aggregated inputs only.
+
+\subsection{Schedule and team for this stream}
+
+\begin{center}
+  \begin{minipage}{\columnwidth}
+  \scriptsize
+  \captionof{table}{Battery stream milestones.}
+  \label{tab:batteries-schedule}
+  \begin{tabularx}{\columnwidth}{@{} X r @{}}
+    \toprule
+    \textbf{Milestone} & \textbf{Date} \\
+    \midrule
+    Data requests issued & Jan 11, 2027 \\
+    Validated data & Mar 5, 2027 \\
+    Preliminary national and provincial results & Mar 31, 2027 \\
+    EV scenario and stakeholder validation & Apr 2027 \\
+    Final results and documentation & May 2027 \\
+    \bottomrule
+  \end{tabularx}
+  \end{minipage}
+\end{center}
+
+Kakali Mukhopadhyay supervises and reviews all results; Carl Swanson, Alper Bacakli and Alexander Crooks carry out the modelling and data collection.
+
+\subsection{Stream-specific risks and mitigations}
+
+\begin{center}
+  \begin{minipage}{\columnwidth}
+  \scriptsize
+  \setlength{\tabcolsep}{3pt}
+  \captionof{table}{Battery stream risks (L = likelihood, I = impact).}
+  \label{tab:batteries-risks}
+  \begin{tabularx}{\columnwidth}{@{} >{\raggedright\arraybackslash}p{0.34\columnwidth} c c >{\raggedright\arraybackslash}X @{}}
+    \toprule
+    \textbf{Risk} & \textbf{L} & \textbf{I} & \textbf{Mitigation} \\
+    \midrule
+    Too few processors for provincial results & H & M & National processing results; provincial collection only \\
+    Post-2025 restructuring & M & M & 2023 as base; current structure via scenario \\
+    Small 2023 lithium-ion volumes & M & L & Borrow cost structures \citep{gonzales2023}; wide ranges \\
+    Black mass hard to trace in trade data & M & M & Permit data plus operator reports \\
+    Chemistry mix unreported & M & M & Call2Recycle shares as default; flagged \\
+    \bottomrule
+  \end{tabularx}
+  \end{minipage}
+\end{center}
+
+\subsection{Stream budget: incremental cost, plus any stream-specific fixed cost}
+
+\begin{center}
+  \begin{minipage}{\columnwidth}
+  The stream is budgeted at \$25,000 (plus applicable taxes), one-tenth of the \$250,000 maximum; its share of shared work is carried in wages. Direct costs are conservative allowances pending quotes (no travel; open-source software). Wages are split evenly as a placeholder, pending allocation by the supervisor.\par\medskip
+  \scriptsize
+  \setlength{\tabcolsep}{3pt}
+  \captionof{table}{Battery stream cost matrix (CAD, excluding taxes).}
+  \label{tab:batteries-costs}
+  \begin{tabularx}{\columnwidth}{@{} >{\raggedright\arraybackslash}p{0.34\columnwidth} >{\raggedright\arraybackslash}X r @{}}
+    \toprule
+    \textbf{Item} & \textbf{Basis} & \textbf{Cost} \\
+    \midrule
+    Custom trade tabulation (HS 8549, by province) & Statistics Canada request; allowance & 1,500 \\
+    Battery-metal and black mass prices & Commercial provider; allowance & 2,500 \\
+    Program and registry data extraction & Possible RPRA or operator fees & 500 \\
+    Access to information (ECCC permits) & Application and processing fees & 100 \\
+    Interview transcription & About 8 one-hour interviews & 750 \\
+    Contingency & About 12\% of direct costs & 650 \\
+    \textbf{Direct costs} & & \textbf{6,000} \\
+    \midrule
+    K.~Mukhopadhyay & Supervision and review & 4,750 \\
+    C.~Swanson & Modelling, data collection & 4,750 \\
+    A.~Bacakli & Modelling, data collection & 4,750 \\
+    A.~Crooks & Modelling, data collection & 4,750 \\
+    \textbf{Wages} & & \textbf{19,000} \\
+    \midrule
+    \textbf{Total} & & \textbf{25,000} \\
+    \bottomrule
+  \end{tabularx}
+  \end{minipage}
+\end{center}
+
+
+\section{Scrap tires}
+\subsection{Why this stream matters: economic footprint, recovery performance, policy status}
+\subsection{Why an input-output circular economy approach fits this stream}
+\subsection{Understanding of the assignment for this stream}
+\subsection{Methodology: model, datasets, classification and mapping}
+\subsection{Data collection, validation, confidentiality, security and double-counting}
+\subsection{Stream-specific risks and mitigations}
+\subsection{Stream budget: incremental cost, plus any stream-specific fixed cost}
+\subsection{Deliverables and stream-specific notes on licences or conflicts}
+\section{Hazardous and special products/wastes and lighting}
+\subsection{Why this stream matters: economic footprint, recovery performance, policy status}
+\subsection{Why an input-output circular economy approach fits this stream}
+\subsection{Understanding of the assignment for this stream}
+\subsection{Methodology: model, datasets, classification and mapping}
+\subsection{Data collection, validation, confidentiality, security and double-counting}
+\subsection{Stream-specific risks and mitigations}
+\subsection{Stream budget: incremental cost, plus any stream-specific fixed cost}
+\subsection{Deliverables and stream-specific notes on licences or conflicts}
+\section{Pharmaceuticals and sharps}
+\subsection{Why this stream matters: economic footprint, recovery performance, policy status}
+\subsection{Why an input-output circular economy approach fits this stream}
+\subsection{Understanding of the assignment for this stream}
+\subsection{Methodology: model, datasets, classification and mapping}
+\subsection{Data collection, validation, confidentiality, security and double-counting}
+\subsection{Stream-specific risks and mitigations}
+\subsection{Stream budget: incremental cost, plus any stream-specific fixed cost}
+\subsection{Deliverables and stream-specific notes on licences or conflicts}
+\section{Automotive-related recovery systems}
+\subsection{Why this stream matters: economic footprint, recovery performance, policy status}
+\subsection{Why an input-output circular economy approach fits this stream}
+\subsection{Understanding of the assignment for this stream}
+\subsection{Methodology: model, datasets, classification and mapping}
+\subsection{Data collection, validation, confidentiality, security and double-counting}
+\subsection{Stream-specific risks and mitigations}
+\subsection{Stream budget: incremental cost, plus any stream-specific fixed cost}
+\subsection{Deliverables and stream-specific notes on licences or conflicts}
+\section{Agricultural/farm stewardship and recovery systems}
+\section{Food salvage and organics collection, processing and end markets}
+\subsection{Why this stream matters: economic footprint, recovery performance, policy status}
+\subsection{Why an input-output circular economy approach fits this stream}
+\subsection{Understanding of the assignment for this stream}
+\subsection{Methodology: model, datasets, classification and mapping}
+\subsection{Data collection, validation, confidentiality, security and double-counting}
+\subsection{Stream-specific risks and mitigations}
+\subsection{Stream budget: incremental cost, plus any stream-specific fixed cost}
+\subsection{Deliverables and stream-specific notes on licences or conflicts}
+\section{Non-regulated industrial, commercial and institutional (ICI) recycling/resource recovery}
+\subsection{Why this stream matters: economic footprint, recovery performance, policy status}
+\subsection{Why an input-output circular economy approach fits this stream}
+\subsection{Understanding of the assignment for this stream}
+\subsection{Methodology: model, datasets, classification and mapping}
+\subsection{Data collection, validation, confidentiality, security and double-counting}
+\subsection{Stream-specific risks and mitigations}
+\subsection{Stream budget: incremental cost, plus any stream-specific fixed cost}
+\subsection{Deliverables and stream-specific notes on licences or conflicts}
+\end{multicols*}
+\bibliography{bibliography}
+\bibliographystyle{plainnat}
+\end{document}

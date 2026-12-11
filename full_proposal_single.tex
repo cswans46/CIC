@@ -78,6 +78,8 @@ Sensitivity and data quality & 90\% range; confidence flag & Every result (\secr
 
 \textbf{Our approach in brief.} We build a multi-regional, environmentally extended waste input-output model from the 2023 provincial supply and use tables and interprovincial trade flows, in the supply-use form \citep{lenzen2014} of \citet{nakamura2002} (\secref{sec:base}, \secref{sec:wio}). Each stream is split out of the industries that hide it, in dollars and tonnes (\secref{sec:sectors}); a documented price vector links the two (\secref{sec:price}); and explicit rules count value added once (\secref{sec:dc}). Induced effects are given as a range (\secref{sec:moduleb}). GHG, avoided virgin materials and avoided disposal come from a separate environmental extension and are never added to GDP (\secref{sec:env}). CIC owns the methodology, code and documentation (\secref{sec:licences}).
 
+\textbf{What CIC gains.} Beyond delivering a harmonised assessment of the economic contribution of Canada's recycling and resource-recovery systems, the study will establish a transparent, modular and reproducible analytical framework owned by CIC. By capturing interdependencies across industries, material streams and provinces, the framework will identify where economic value is generated, retained and transferred across Canadian jurisdictions. It will provide a credible evidence base for policy development, infrastructure investment and industry strategy, while laying the foundation for extending Canada's circular economy accounts to value-retention processes and resource-intensive sectors in subsequent phases.
+
 %=====================================================================
 \section{Compliance matrix}
 \label{sec:compliance}
@@ -89,11 +91,11 @@ Each entry links to the section that answers it.
 \textbf{RFP requirement} & \textbf{Where it is answered} \\
 \midrule
 9.i Executive summary and understanding & \secref{sec:exec}; study rationale in \secref{sec:rationale} \\
-9.ii Methodology, models, datasets, classification and mapping & \secref{sec:method}; stream mappings in \secref{sec:sectors}; classification chain in \secref{sec:wio} \\
-9.iii Data collection, validation, confidentiality, security, double-counting & \secref{sec:data}; \secref{sec:dc}; stream data tables in \secref{sec:sectors} \\
+9.ii Methodology, models, datasets, classification and mapping & \secref{sec:method}; classification chain in \secref{sec:wio}; stream mappings in Annex~\ref{app:streams} \\
+9.iii Data collection, validation, confidentiality, security, double-counting & \secref{sec:data}; \secref{sec:dc}; stream data tables in Annex~\ref{app:streams} \\
 9.iv Work plan, schedule, team allocation & \secref{sec:workplan} \\
 9.v Key personnel & \secref{sec:personnel} \\
-9.vi Three project examples & \secref{sec:examples} \\
+9.vi Three project examples & \secref{sec:examples} (with recent publications) \\
 9.vii Proprietary models, licences, restrictions & \secref{sec:licences} \\
 9.viii Risk register & \secref{sec:risks} \\
 9.ix Budget by stream; taxes; disbursements & \secref{sec:budget}; each stream in \secref{sec:sectors} \\
@@ -358,10 +360,6 @@ The model is coded in Python on pymrio \citep{stadler2021}, with scenario logic 
 \end{minipage}\par
 \noindent\begin{minipage}{\columnwidth}\scriptsize\setlength{\tabcolsep}{2.5pt}
 \begin{tabularx}{\columnwidth}{@{} L{0.22} L{0.38} Y @{}}
-\end{tabularx}
-\end{minipage}\par
-\noindent\begin{minipage}{\columnwidth}\scriptsize\setlength{\tabcolsep}{2.5pt}
-\begin{tabularx}{\columnwidth}{@{} L{0.22} L{0.38} Y @{}}
 3: survey-based & Non-regulated ICI recycling & Statistics Canada waste surveys and business data; provincial audits; short processor survey \\
 \bottomrule
 \end{tabularx}
@@ -400,80 +398,7 @@ The model is coded in Python on pymrio \citep{stadler2021}, with scenario logic 
 
 \textbf{Why an input-output circular economy approach fits.} The value of packaging recovery depends on where bales are sold. In 2023, 73\% of Recycle BC's marketed material went to North American end markets and almost all the remaining 27\% was paper sent to Asia because North American mill capacity is limited \citep{recyclebc2023}; in 2024, only 43\% of its marketed material stayed in Canada, while more than 99\% of its plastic was processed in BC \citep{recyclebc2024}. Fibre therefore leaves the province (and often the country), while plastic value added stays in BC. A model that follows interprovincial and international trade attributes each correctly (\secref{sec:base}).
 
-\begin{coltablehead}{Packaging and printed paper: functions, NAICS and products.}{tab:map-ppp}
-\begin{tabularx}{\columnwidth}{@{} L{0.27} L{0.33} Y @{}}
-\toprule
-\textbf{Function} & \textbf{NAICS} & \textbf{Product / HS} \\
-\midrule
-Curbside and depot collection & 562110; municipal government & Collection services \\
-\end{tabularx}
-\end{coltablehead}
-\noindent\begin{minipage}{\columnwidth}\scriptsize\setlength{\tabcolsep}{2.5pt}
-\begin{tabularx}{\columnwidth}{@{} L{0.27} L{0.33} Y @{}}
-Deposit depots, MRFs & 562920 & Sorting services; bales \\
-\end{tabularx}
-\end{minipage}\par
-\noindent\begin{minipage}{\columnwidth}\scriptsize\setlength{\tabcolsep}{2.5pt}
-\begin{tabularx}{\columnwidth}{@{} L{0.27} L{0.33} Y @{}}
-Brokerage & 418120 (paper), 418190 & 4707, 3915 \\
-\end{tabularx}
-\end{minipage}\par
-\noindent\begin{minipage}{\columnwidth}\scriptsize\setlength{\tabcolsep}{2.5pt}
-\begin{tabularx}{\columnwidth}{@{} L{0.27} L{0.33} Y @{}}
-Paper end markets & 3221 & 4707 recovered paper \\
-\end{tabularx}
-\end{minipage}\par
-\noindent\begin{minipage}{\columnwidth}\scriptsize\setlength{\tabcolsep}{2.5pt}
-\begin{tabularx}{\columnwidth}{@{} L{0.27} L{0.33} Y @{}}
-Glass, aluminum end markets & 327214, 3313 & 7001 cullet; 7602 scrap \\
-\end{tabularx}
-\end{minipage}\par
-\noindent\begin{minipage}{\columnwidth}\scriptsize\setlength{\tabcolsep}{2.5pt}
-\begin{tabularx}{\columnwidth}{@{} L{0.27} L{0.33} Y @{}}
-Plastics end markets & 325991, 3261 & 3915 \\
-\bottomrule
-\end{tabularx}
-\end{minipage}\par\medskip
-
-\begin{coltablehead}{Packaging and printed paper: key data, providers and locations.}{tab:data-ppp}
-\begin{tabularx}{\columnwidth}{@{} L{0.30} Y L{0.11} @{}}
-\toprule
-\textbf{Need} & \textbf{Provider and where held} & \textbf{Access} \\
-\midrule
-Ontario tonnes and municipal costs by function (pre-transition) & RPRA, Datacall reports, rpra.ca \citep{rpradatacall} & Pub; Req \\
-\end{tabularx}
-\end{coltablehead}
-\noindent\begin{minipage}{\columnwidth}\scriptsize\setlength{\tabcolsep}{2.5pt}
-\begin{tabularx}{\columnwidth}{@{} L{0.30} Y L{0.11} @{}}
-Ontario producer supply and performance & RPRA Registry, Blue Box reports, rpra.ca \citep{rpradatacall} & Pub; Req \\
-\end{tabularx}
-\end{minipage}\par
-\noindent\begin{minipage}{\columnwidth}\scriptsize\setlength{\tabcolsep}{2.5pt}
-\begin{tabularx}{\columnwidth}{@{} L{0.30} Y L{0.11} @{}}
-Ontario and other provinces' programme costs & Circular Materials, annual reports, circularmaterials.ca \citep{circularmaterials} & Pub; Prim \\
-\end{tabularx}
-\end{minipage}\par
-\noindent\begin{minipage}{\columnwidth}\scriptsize\setlength{\tabcolsep}{2.5pt}
-\begin{tabularx}{\columnwidth}{@{} L{0.30} Y L{0.11} @{}}
-BC tonnes, recovery, end markets, audited costs & Recycle BC, annual reports, recyclebc.ca \citep{recyclebc2023, recyclebc2024} & Pub \\
-\end{tabularx}
-\end{minipage}\par
-\noindent\begin{minipage}{\columnwidth}\scriptsize\setlength{\tabcolsep}{2.5pt}
-\begin{tabularx}{\columnwidth}{@{} L{0.30} Y L{0.11} @{}}
-Quebec curbside costs and tonnes & \'Eco Entreprises Qu\'ebec (eeq.ca) \citep{eeq}; RECYC-QU\'EBEC, Bilan \citep{recycquebecbilan} & Pub; Req \\
-\end{tabularx}
-\end{minipage}\par
-\noindent\begin{minipage}{\columnwidth}\scriptsize\setlength{\tabcolsep}{2.5pt}
-\begin{tabularx}{\columnwidth}{@{} L{0.30} Y L{0.11} @{}}
-Deposit tonnes, handling fees, unredeemed deposits & Consignaction (QC); Return-It (BC); ABCMB (AB); SARCAN (SK); Divert NS; The Beer Store (ON): annual reports \citep{depositops} & Pub; Prim \\
-\end{tabularx}
-\end{minipage}\par
-\noindent\begin{minipage}{\columnwidth}\scriptsize\setlength{\tabcolsep}{2.5pt}
-\begin{tabularx}{\columnwidth}{@{} L{0.30} Y L{0.11} @{}}
-Operator costs, jobs, prices & MRFs, haulers, mills: CIC datasets or our request & Prim \\
-\bottomrule
-\end{tabularx}
-\end{minipage}\par\medskip
+\textbf{Mapping and data.} Industries and products: Table~\ref{tab:map-ppp}; data, providers and access: Table~\ref{tab:data-ppp} (Annex~\ref{app:streams}).
 
 \textbf{Price vector} (\pv). (1)~Bale prices received by MRFs and PROs, from CIC datasets or our request; (2)~trade unit values (\$/t) for HS 4707 (by grade), 7602, 7001 and 3915 \citep{statcancimt}; (3)~material revenue per tonne (\$/t) in Recycle BC, Circular Materials and \'Eco Entreprises Qu\'ebec financial statements \citep{recyclebc2023, circularmaterials, eeq}; (4)~commercial bale price indices (\$/t), for monthly profiles only. Deposit containers are priced at material value; the deposit itself is not a price (Rule~2 in \secref{sec:dc}).
 
@@ -487,55 +412,7 @@ Operator costs, jobs, prices & MRFs, haulers, mills: CIC datasets or our request
 
 \textbf{Why an input-output circular economy approach fits.} A hybrid model shows substitution directly: \citet{cimpan2021, cimpan2023} combine plastic tonnage with a monetary input-output model and run recycling-target scenarios with employment effects. Reprocessing can be strongly local (more than 99\% of Recycle BC's plastic is processed in BC \citep{recyclebc2024}), while the virgin resin it displaces may be made in another province or imported, so displacement effects can fall in a different province from the recycling jobs.
 
-\begin{coltablehead}{Plastics: functions, NAICS and products.}{tab:map-plastics}
-\begin{tabularx}{\columnwidth}{@{} L{0.27} L{0.33} Y @{}}
-\toprule
-\textbf{Function} & \textbf{NAICS} & \textbf{Product / HS} \\
-\midrule
-Sorting & 562920 & Bales by resin \\
-\end{tabularx}
-\end{coltablehead}
-\noindent\begin{minipage}{\columnwidth}\scriptsize\setlength{\tabcolsep}{2.5pt}
-\begin{tabularx}{\columnwidth}{@{} L{0.27} L{0.33} Y @{}}
-Brokerage & 418190 & 3915 \\
-\end{tabularx}
-\end{minipage}\par
-\noindent\begin{minipage}{\columnwidth}\scriptsize\setlength{\tabcolsep}{2.5pt}
-\begin{tabularx}{\columnwidth}{@{} L{0.27} L{0.33} Y @{}}
-Reprocessing (flake, pellet) & 325991 & Recycled resin \\
-\end{tabularx}
-\end{minipage}\par
-\noindent\begin{minipage}{\columnwidth}\scriptsize\setlength{\tabcolsep}{2.5pt}
-\begin{tabularx}{\columnwidth}{@{} L{0.27} L{0.33} Y @{}}
-End markets & 3261; 325210 (resin) & Plastic products \\
-\bottomrule
-\end{tabularx}
-\end{minipage}\par\medskip
-
-\begin{coltablehead}{Plastics: key data, providers and locations.}{tab:data-plastics}
-\begin{tabularx}{\columnwidth}{@{} L{0.30} Y L{0.11} @{}}
-\toprule
-\textbf{Need} & \textbf{Provider and where held} & \textbf{Access} \\
-\midrule
-Resin flows, production to recycling, by province & Statistics Canada, physical flow account for plastic \citep{statcanplastic} & Pub \\
-\end{tabularx}
-\end{coltablehead}
-\noindent\begin{minipage}{\columnwidth}\scriptsize\setlength{\tabcolsep}{2.5pt}
-\begin{tabularx}{\columnwidth}{@{} L{0.30} Y L{0.11} @{}}
-Plastics placed on market by resin & ECCC, Federal Plastics Registry (public summaries) \citep{fpr} & Pub \\
-\end{tabularx}
-\end{minipage}\par
-\noindent\begin{minipage}{\columnwidth}\scriptsize\setlength{\tabcolsep}{2.5pt}
-\begin{tabularx}{\columnwidth}{@{} L{0.30} Y L{0.11} @{}}
-Value chain and reprocessor economics & Deloitte and Cheminfo for ECCC \citep{deloitte2019} & Pub \\
-\end{tabularx}
-\end{minipage}\par
-\noindent\begin{minipage}{\columnwidth}\scriptsize\setlength{\tabcolsep}{2.5pt}
-\begin{tabularx}{\columnwidth}{@{} L{0.30} Y L{0.11} @{}}
-Reprocessor costs, jobs, prices & Reprocessors: CIC datasets or our request; ASM for 3252, 3261 \citep{statcanasm} & Prim; Pub \\
-\bottomrule
-\end{tabularx}
-\end{minipage}\par\medskip
+\textbf{Mapping and data.} Industries and products: Table~\ref{tab:map-plastics}; data, providers and access: Table~\ref{tab:data-plastics} (Annex~\ref{app:streams}).
 
 \textbf{Price vector} (\pv). (1)~Prices paid and received by reprocessors (\$/t); (2)~trade unit values (\$/t) by HS 3915 subheading \citep{statcancimt}; (3)~material revenue reported by PROs (\$/t); (4)~recycled-resin price indices (Paid). Virgin resin prices from Statistics Canada's Industrial Product Price Index bound the substitution ratio $\sigma$ (\secref{sec:env}).
 
@@ -559,97 +436,9 @@ Reprocessor costs, jobs, prices & Reprocessors: CIC datasets or our request; ASM
 
 
 
-\begin{coltablehead}{Electronics: key data, providers and locations.}{tab:data-weee}
-\begin{tabularx}{\columnwidth}{@{} L{0.30} Y L{0.11} @{}}
-\toprule
-\textbf{Need} & \textbf{Provider and where held} & \textbf{Access} \\
-\midrule
-Tonnes and programme costs by province & EPRA \citep{epra2023bc, eprabc2024, epraqc2025}; RPRA \citep{rpraeee}; ARMA \citep{arma2025}; Recycle NB \citep{recyclenb2024}; \citet{tasnim2024, hasan2024} & Pub \\
-\end{tabularx}
-\end{coltablehead}
-\noindent\begin{minipage}{\columnwidth}\scriptsize\setlength{\tabcolsep}{2.5pt}
-\begin{tabularx}{\columnwidth}{@{} L{0.30} Y L{0.11} @{}}
-Generation, stocks, lifetimes & \citet{habib2023}; \citet{mohammadi2026} & Pub \\
-\end{tabularx}
-\end{minipage}\par
-\noindent\begin{minipage}{\columnwidth}\scriptsize\setlength{\tabcolsep}{2.5pt}
-\begin{tabularx}{\columnwidth}{@{} L{0.30} Y L{0.11} @{}}
-Facility yields, costs, revenues & \citet{tutton2022}; processors: CIC datasets or our request & Pub; Prim \\
-\end{tabularx}
-\end{minipage}\par
-\noindent\begin{minipage}{\columnwidth}\scriptsize\setlength{\tabcolsep}{2.5pt}
-\begin{tabularx}{\columnwidth}{@{} L{0.30} Y L{0.11} @{}}
-Material content, yields, energy (kg/t; \%; kWh/t) & \citet{buechler2020, tanvar2020, pokhrel2020, schwartz2024, xue2015}; IEA \citep{iea2024recycling} & Pub \\
-\end{tabularx}
-\end{minipage}\par
-\noindent\begin{minipage}{\columnwidth}\scriptsize\setlength{\tabcolsep}{2.5pt}
-\begin{tabularx}{\columnwidth}{@{} L{0.30} Y L{0.11} @{}}
-Smelting cost structure & ASM for 3314 \citep{statcanasm}; Glencore \citep{glencorehorne} & Pub \\
-\end{tabularx}
-\end{minipage}\par
-\noindent\begin{minipage}{\columnwidth}\scriptsize\setlength{\tabcolsep}{2.5pt}
-\begin{tabularx}{\columnwidth}{@{} L{0.30} Y L{0.11} @{}}
-Exports of e-scrap & ECCC cross-border permits \citep{sor2021}; trade HS 8549 \citep{statcancimt, statcancec2023} & Req; Pub \\
-\end{tabularx}
-\end{minipage}\par
-\noindent\begin{minipage}{\columnwidth}\scriptsize\setlength{\tabcolsep}{2.5pt}
-\begin{tabularx}{\columnwidth}{@{} L{0.30} Y L{0.11} @{}}
-Data centres: load, capacity, server mass & CER \citep{cer2026}; \citet{swanson2026dc} & Pub \\
-\bottomrule
-\end{tabularx}
-\end{minipage}\par\medskip
+\textbf{Mapping and data.} Industries and products: Table~\ref{tab:map-weee}; data, providers and access: Table~\ref{tab:data-weee} (Annex~\ref{app:streams}).
 
 \textbf{Price vector} (\pv). (1)~Processor revenue per tonne (\$/t) by fraction; (2)~processed tonnes $\times$ metal content (kg/t) $\times$ commercial recovery yield (\%) $\times$ grade-adjusted metal price (\$/kg) $\times$ payable share (\%) for copper, aluminum and precious metals, using the RMPI \citep{statcan2026rmpi}; (3)~trade unit values (\$/t) for HS 8549, 7112 and 7404 \citep{statcancimt}; (4)~EPRA processing payments per tonne (\$/t), which price the service. Leaded glass and mixed plastics enter at their gate fee (\$/t).
-
-\begin{coltablehead}{Electronics: functions, NAICS and products.}{tab:map-weee}
-\begin{tabularx}{\columnwidth}{@{} L{0.27} L{0.33} Y @{}}
-\toprule
-\textbf{Function} & \textbf{NAICS} & \textbf{Product / HS} \\
-\midrule
-Programme administration & 813910 & Stewardship services \\
-\end{tabularx}
-\end{coltablehead}
-\noindent\begin{minipage}{\columnwidth}\scriptsize\setlength{\tabcolsep}{2.5pt}
-\begin{tabularx}{\columnwidth}{@{} L{0.27} L{0.33} Y @{}}
-Collection, reverse logistics & 562110; 484, 493; retail drop-off & Collection services \\
-\end{tabularx}
-\end{minipage}\par
-\noindent\begin{minipage}{\columnwidth}\scriptsize\setlength{\tabcolsep}{2.5pt}
-\begin{tabularx}{\columnwidth}{@{} L{0.27} L{0.33} Y @{}}
-IT asset disposition, dismantling, shredding & 562920 & Fractions; circuit boards \\
-\end{tabularx}
-\end{minipage}\par
-\noindent\begin{minipage}{\columnwidth}\scriptsize\setlength{\tabcolsep}{2.5pt}
-\begin{tabularx}{\columnwidth}{@{} L{0.27} L{0.33} Y @{}}
-Brokerage & 418190 & 8549 \\
-\end{tabularx}
-\end{minipage}\par
-\noindent\begin{minipage}{\columnwidth}\scriptsize\setlength{\tabcolsep}{2.5pt}
-\begin{tabularx}{\columnwidth}{@{} L{0.27} L{0.33} Y @{}}
-Smelting, refining & 331410 & 7112, 7404 \\
-\end{tabularx}
-\end{minipage}\par
-\noindent\begin{minipage}{\columnwidth}\scriptsize\setlength{\tabcolsep}{2.5pt}
-\begin{tabularx}{\columnwidth}{@{} L{0.27} L{0.33} Y @{}}
-Hazardous fractions & 562210 & Treatment services \\
-\end{tabularx}
-\end{minipage}\par
-\noindent\begin{minipage}{\columnwidth}\scriptsize\setlength{\tabcolsep}{2.5pt}
-\begin{tabularx}{\columnwidth}{@{} L{0.27} L{0.33} Y @{}}
-Ferrous, aluminum end markets & 3311, 3312; 3313 & Secondary steel, aluminum \\
-\end{tabularx}
-\end{minipage}\par
-\noindent\begin{minipage}{\columnwidth}\scriptsize\setlength{\tabcolsep}{2.5pt}
-\begin{tabularx}{\columnwidth}{@{} L{0.27} L{0.33} Y @{}}
-Plastics recovery & 3261 & Recovered plastics \\
-\end{tabularx}
-\end{minipage}\par
-\noindent\begin{minipage}{\columnwidth}\scriptsize\setlength{\tabcolsep}{2.5pt}
-\begin{tabularx}{\columnwidth}{@{} L{0.27} L{0.33} Y @{}}
-Reuse, refurbishment & 811210 (Phase~2, reserved) & --- \\
-\bottomrule
-\end{tabularx}
-\end{minipage}\par\medskip
 
 \textbf{Double-counting and other notes.} Collection and dismantling stay here; batteries removed from devices go to stream~iii and lamps to stream~v. Circuit boards and smelting are separate stages, so metal is counted once. Embedded, recoverable and realised metal are reported separately \citep{habib2015}. Electronics from vehicles and farms are tagged by origin; reuse and recycling are mutually exclusive destinations, and reuse is Phase~2. HS~8549 trade excludes separately allocated batteries. With one smelter, smelting results are national.
 
@@ -663,70 +452,7 @@ Reuse, refurbishment & 811210 (Phase~2, reserved) & --- \\
 
 \textbf{Why an input-output circular economy approach fits.} Most value sits downstream of collection, in refining black mass and smelting lead \citep{beaudet2020, gonzales2023}. Battery recycling plants operate only in British Columbia, Ontario and Quebec \citep{kelleher2023}; lead-acid batteries are recycled mainly at two plants in Ontario and Quebec \citep{rpn_terrapure}; Atlantic batteries are sorted in Quebec \citep{recyclingtoday2024quantum}; and Call2Recycle ships batteries by chemistry to contracted processors, including across provincial lines \citep{call2recycle2026news}. Collection jobs stay where batteries are used, while processing value added accrues mainly in Ontario and Quebec; only an interprovincial model attributes each correctly. The work builds on my input-output analysis of the EV value chain \citep{prabhu2024ev}.
 
-\begin{coltablehead}{Batteries: functions, NAICS and products.}{tab:map-batt}
-\begin{tabularx}{\columnwidth}{@{} L{0.27} L{0.33} Y @{}}
-\toprule
-\textbf{Function} & \textbf{NAICS} & \textbf{Product / HS} \\
-\midrule
-Collection, consolidation & 562110, 562920; retail & Collection services \\
-\end{tabularx}
-\end{coltablehead}
-\noindent\begin{minipage}{\columnwidth}\scriptsize\setlength{\tabcolsep}{2.5pt}
-\begin{tabularx}{\columnwidth}{@{} L{0.27} L{0.33} Y @{}}
-Sorting, brokerage & 562920, 418190 & 8549 \\
-\end{tabularx}
-\end{minipage}\par
-\noindent\begin{minipage}{\columnwidth}\scriptsize\setlength{\tabcolsep}{2.5pt}
-\begin{tabularx}{\columnwidth}{@{} L{0.27} L{0.33} Y @{}}
-Black mass processing & 562920 or 331410 & Black mass \\
-\end{tabularx}
-\end{minipage}\par
-\noindent\begin{minipage}{\columnwidth}\scriptsize\setlength{\tabcolsep}{2.5pt}
-\begin{tabularx}{\columnwidth}{@{} L{0.27} L{0.33} Y @{}}
-Refining, secondary lead & 331410; inorganic chemicals & Sulphates, lead \\
-\end{tabularx}
-\end{minipage}\par
-\noindent\begin{minipage}{\columnwidth}\scriptsize\setlength{\tabcolsep}{2.5pt}
-\begin{tabularx}{\columnwidth}{@{} L{0.27} L{0.33} Y @{}}
-End markets & 335910; cathode plants & 8549 \\
-\bottomrule
-\end{tabularx}
-\end{minipage}\par\medskip
-
-\begin{coltablehead}{Batteries: key data, providers and locations.}{tab:data-batt}
-\begin{tabularx}{\columnwidth}{@{} L{0.30} Y L{0.11} @{}}
-\toprule
-\textbf{Need} & \textbf{Provider and where held} & \textbf{Access} \\
-\midrule
-Tonnes by chemistry and province & Call2Recycle Canada, provincial annual reports \citep{c2rbc2023}; Appel \`a Recycler (QC) \citep{call2recycle} & Pub \\
-\end{tabularx}
-\end{coltablehead}
-\noindent\begin{minipage}{\columnwidth}\scriptsize\setlength{\tabcolsep}{2.5pt}
-\begin{tabularx}{\columnwidth}{@{} L{0.30} Y L{0.11} @{}}
-Ontario hauler and processor tonnes & RPRA, battery reports under O.~Reg.~30/20 \citep{ontario2020batteries} & Pub; Req \\
-\end{tabularx}
-\end{minipage}\par
-\noindent\begin{minipage}{\columnwidth}\scriptsize\setlength{\tabcolsep}{2.5pt}
-\begin{tabularx}{\columnwidth}{@{} L{0.30} Y L{0.11} @{}}
-Lithium-ion processing costs & \citet{gonzales2023}; processor filings; interviews & Pub; Prim \\
-\end{tabularx}
-\end{minipage}\par
-\noindent\begin{minipage}{\columnwidth}\scriptsize\setlength{\tabcolsep}{2.5pt}
-\begin{tabularx}{\columnwidth}{@{} L{0.30} Y L{0.11} @{}}
-Processor and smelter costs, jobs, prices & Processors and smelters: CIC datasets or our request & Prim \\
-\end{tabularx}
-\end{minipage}\par
-\noindent\begin{minipage}{\columnwidth}\scriptsize\setlength{\tabcolsep}{2.5pt}
-\begin{tabularx}{\columnwidth}{@{} L{0.30} Y L{0.11} @{}}
-Exports of spent batteries & ECCC cross-border permits \citep{sor2021}; trade HS 8549 \citep{statcancimt} & Req; Pub \\
-\end{tabularx}
-\end{minipage}\par
-\noindent\begin{minipage}{\columnwidth}\scriptsize\setlength{\tabcolsep}{2.5pt}
-\begin{tabularx}{\columnwidth}{@{} L{0.30} Y L{0.11} @{}}
-EV fleet and future returns & Statistics Canada, new motor vehicle registrations, 20-10-0024 \citep{statcannewveh} & Pub \\
-\bottomrule
-\end{tabularx}
-\end{minipage}\par\medskip
+\textbf{Mapping and data.} Industries and products: Table~\ref{tab:map-batt}; data, providers and access: Table~\ref{tab:data-batt} (Annex~\ref{app:streams}).
 
 \textbf{Price vector} (\pv). (1)~Prices received by processors (\$/t); (2)~trade unit values (\$/t) for HS 8549 \citep{statcancimt}; (3)~programme material revenue (\$/t); (4)~for black mass, nickel, cobalt, lithium and copper content (kg/t) $\times$ metal price (\$/kg) $\times$ payable share (\%), and for lead-acid, the lead scrap price in the RMPI \citep{statcan2026rmpi}.
 
@@ -748,85 +474,7 @@ EV fleet and future returns & Statistics Canada, new motor vehicle registrations
 
 \textbf{Why an input-output circular economy approach fits.} Newfoundland and Labrador shipped its tires to Quebec for TDF from 2010, then contracted Halifax C\&D Recycling in 2022 and moved to local tire-derived aggregate \citep{nltires2022}; Tire Recycling Atlantic Canada in Minto, New Brunswick, recycles more than a million tires a year \citep{tracc2019}; and British Columbia processes locally and sells crumb rubber to Canadian and US markets \citep{tsbcbc}. Collection origin, processing location and end market must therefore be attributed separately; 2023 shipments will be checked against shipment records. Shredding, granulation, steel separation, moulding and fuel preparation have distinct yields, inputs and buyers, which the IPEEWIO model links to provincial suppliers and buyers without counting crumb rubber again in moulded products \citep{nakamura2002, lenzen2014, donati2020}.
 
-\begin{coltablehead}{Scrap tires: functions, NAICS and products.}{tab:map-tires}
-\begin{tabularx}{\columnwidth}{@{} L{0.27} L{0.33} Y @{}}
-\toprule
-\textbf{Function} & \textbf{NAICS} & \textbf{Product / HS} \\
-\midrule
-Collection, hauling & 562110; 484 & Collection services \\
-\end{tabularx}
-\end{coltablehead}
-\noindent\begin{minipage}{\columnwidth}\scriptsize\setlength{\tabcolsep}{2.5pt}
-\begin{tabularx}{\columnwidth}{@{} L{0.27} L{0.33} Y @{}}
-Shredding, granulation & 562920; 326290 & 4004 crumb, shred \\
-\end{tabularx}
-\end{minipage}\par
-\noindent\begin{minipage}{\columnwidth}\scriptsize\setlength{\tabcolsep}{2.5pt}
-\begin{tabularx}{\columnwidth}{@{} L{0.27} L{0.33} Y @{}}
-Steel separation, brokerage & 562920; 418110 & 7204 steel \\
-\end{tabularx}
-\end{minipage}\par
-\noindent\begin{minipage}{\columnwidth}\scriptsize\setlength{\tabcolsep}{2.5pt}
-\begin{tabularx}{\columnwidth}{@{} L{0.27} L{0.33} Y @{}}
-Moulded products & 326290 & Rubber products \\
-\end{tabularx}
-\end{minipage}\par
-\noindent\begin{minipage}{\columnwidth}\scriptsize\setlength{\tabcolsep}{2.5pt}
-\begin{tabularx}{\columnwidth}{@{} L{0.27} L{0.33} Y @{}}
-Aggregate, asphalt & 237 (civil works) & Tire-derived aggregate \\
-\end{tabularx}
-\end{minipage}\par
-\noindent\begin{minipage}{\columnwidth}\scriptsize\setlength{\tabcolsep}{2.5pt}
-\begin{tabularx}{\columnwidth}{@{} L{0.27} L{0.33} Y @{}}
-Fuel preparation and use & 562; 327310 (cement) & Tire-derived fuel \\
-\end{tabularx}
-\end{minipage}\par
-\noindent\begin{minipage}{\columnwidth}\scriptsize\setlength{\tabcolsep}{2.5pt}
-\begin{tabularx}{\columnwidth}{@{} L{0.27} L{0.33} Y @{}}
-Used and retreaded tires & 326210 (Phase~2, memo) & 4012 \\
-\end{tabularx}
-\end{minipage}\par
-\noindent\begin{minipage}{\columnwidth}\scriptsize\setlength{\tabcolsep}{2.5pt}
-\begin{tabularx}{\columnwidth}{@{} L{0.27} L{0.33} Y @{}}
-Residual disposal & 562210 & Not circular output \\
-\bottomrule
-\end{tabularx}
-\end{minipage}\par\medskip
-
-\begin{coltablehead}{Scrap tires: key data, providers and locations.}{tab:data-tires}
-\begin{tabularx}{\columnwidth}{@{} L{0.30} Y L{0.11} @{}}
-\toprule
-\textbf{Need} & \textbf{Provider and where held} & \textbf{Access} \\
-\midrule
-National tonnes and end uses & CATRA, annual report and provincial data, catraonline.ca \citep{catra2024, catrandata, tsbc2025catra} & Pub \\
-\end{tabularx}
-\end{coltablehead}
-\noindent\begin{minipage}{\columnwidth}\scriptsize\setlength{\tabcolsep}{2.5pt}
-\begin{tabularx}{\columnwidth}{@{} L{0.30} Y L{0.11} @{}}
-Provincial programme reports & RPRA \citep{rpratires}; TSBC \citep{tsbc2023, tsbc2024report}; ARMA \citep{arma2025}; RECYC-QU\'EBEC \citep{recycquebectires}; Tire Stewardship Manitoba \citep{tsm2024}; other CATRA members \citep{catramembers} & Pub \\
-\end{tabularx}
-\end{minipage}\par
-\noindent\begin{minipage}{\columnwidth}\scriptsize\setlength{\tabcolsep}{2.5pt}
-\begin{tabularx}{\columnwidth}{@{} L{0.30} Y L{0.11} @{}}
-Programme participants & RPRA PRO directory \citep{rpratirepros}; ARMA processors \citep{armaregs}; TSBC plan \citep{tsbcplan2024} & Pub \\
-\end{tabularx}
-\end{minipage}\par
-\noindent\begin{minipage}{\columnwidth}\scriptsize\setlength{\tabcolsep}{2.5pt}
-\begin{tabularx}{\columnwidth}{@{} L{0.30} Y L{0.11} @{}}
-Processor costs, jobs, prices, shipments & Processors and haulers: CIC datasets or our request; ASM for 3262, 327310 \citep{statcanasm} & Prim; Pub \\
-\end{tabularx}
-\end{minipage}\par
-\noindent\begin{minipage}{\columnwidth}\scriptsize\setlength{\tabcolsep}{2.5pt}
-\begin{tabularx}{\columnwidth}{@{} L{0.30} Y L{0.11} @{}}
-Trade & HS 4004, 4012 \citep{statcancimt}; exports by partner \citep{witstires2023} & Pub \\
-\end{tabularx}
-\end{minipage}\par
-\noindent\begin{minipage}{\columnwidth}\scriptsize\setlength{\tabcolsep}{2.5pt}
-\begin{tabularx}{\columnwidth}{@{} L{0.30} Y L{0.11} @{}}
-Outputs and environmental factors & CATRA/eTracks \citep{catraetracks2024, catralca2024v1} & Pub \\
-\bottomrule
-\end{tabularx}
-\end{minipage}\par\medskip
+\textbf{Mapping and data.} Industries and products: Table~\ref{tab:map-tires}; data, providers and access: Table~\ref{tab:data-tires} (Annex~\ref{app:streams}).
 
 \textbf{Price vector} (\pv). (1)~Prices received for crumb rubber, aggregate, moulded products and steel (\$/t, by grade), from processors; (2)~trade unit values (\$/t) for HS 4004 \citep{statcancimt}; (3)~programme incentive payments to haulers and processors (\$/t), published by the provincial programmes \citep{arma2025, tsbc2023}, which price the service; (4)~tire-derived fuel valued at the price of the fuel it displaces (\$/GJ), used only for the substitution scenario.
 
@@ -842,55 +490,7 @@ Outputs and environmental factors & CATRA/eTracks \citep{catraetracks2024, catra
 
 \textbf{Why an input-output circular economy approach fits.} Much of the value is avoided harm, so the model measures the service activity and records avoided disposal separately (\secref{sec:env}). Reprocessing sits in a few plants: Quebec paint goes to Laurentide Environnement's plant in Shawinigan \citep{ecopeinturelaurentide}; Ontario has two approved paint processors \citep{productcareon}; Product Care processes water-based paint at its facility in Delta, BC \citep{productcaredelta}; and in some provinces oil-based paint is shipped to a permitted hazardous waste facility for energy recovery \citep{productcarepaint}. The interprovincial model places that value added in the processing province.
 
-\begin{coltablehead}{Hazardous and special products: functions, NAICS and products.}{tab:map-hsp}
-\begin{tabularx}{\columnwidth}{@{} L{0.27} L{0.33} Y @{}}
-\toprule
-\textbf{Function} & \textbf{NAICS} & \textbf{Product / HS} \\
-\midrule
-Depot collection & 562110; municipal government & Collection services \\
-\end{tabularx}
-\end{coltablehead}
-\noindent\begin{minipage}{\columnwidth}\scriptsize\setlength{\tabcolsep}{2.5pt}
-\begin{tabularx}{\columnwidth}{@{} L{0.27} L{0.33} Y @{}}
-Treatment and disposal & 562210 & Treatment services \\
-\end{tabularx}
-\end{minipage}\par
-\noindent\begin{minipage}{\columnwidth}\scriptsize\setlength{\tabcolsep}{2.5pt}
-\begin{tabularx}{\columnwidth}{@{} L{0.27} L{0.33} Y @{}}
-Paint reprocessing & 325510 & Recycled paint \\
-\end{tabularx}
-\end{minipage}\par
-\noindent\begin{minipage}{\columnwidth}\scriptsize\setlength{\tabcolsep}{2.5pt}
-\begin{tabularx}{\columnwidth}{@{} L{0.27} L{0.33} Y @{}}
-Lamp processing & 562920 & Glass, metals, mercury \\
-\bottomrule
-\end{tabularx}
-\end{minipage}\par\medskip
-
-\begin{coltablehead}{Hazardous and special products: key data, providers and locations.}{tab:data-hsp}
-\begin{tabularx}{\columnwidth}{@{} L{0.30} Y L{0.11} @{}}
-\toprule
-\textbf{Need} & \textbf{Provider and where held} & \textbf{Access} \\
-\midrule
-Tonnes and costs: paint, lamps, household hazardous waste & Product Care, annual and provincial reports \citep{productcare2023, productcarecpca}; \'Eco-Peinture (QC) \citep{ecopeinture}; ARMA \citep{arma2025}; RPRA HSP reports \citep{rprahsp} & Pub \\
-\end{tabularx}
-\end{coltablehead}
-\noindent\begin{minipage}{\columnwidth}\scriptsize\setlength{\tabcolsep}{2.5pt}
-\begin{tabularx}{\columnwidth}{@{} L{0.30} Y L{0.11} @{}}
-Municipal depot costs & RPRA Datacall \citep{rpradatacall}; Statistics Canada 10-10-0173 \citep{statcanmunicipal} & Pub \\
-\end{tabularx}
-\end{minipage}\par
-\noindent\begin{minipage}{\columnwidth}\scriptsize\setlength{\tabcolsep}{2.5pt}
-\begin{tabularx}{\columnwidth}{@{} L{0.30} Y L{0.11} @{}}
-Household disposal behaviour & Statistics Canada, Households and the Environment Survey \citep{statcanhes, statcan2022hazardous} & Pub \\
-\end{tabularx}
-\end{minipage}\par
-\noindent\begin{minipage}{\columnwidth}\scriptsize\setlength{\tabcolsep}{2.5pt}
-\begin{tabularx}{\columnwidth}{@{} L{0.30} Y L{0.11} @{}}
-Processor costs, jobs & Contracted processors: CIC datasets or our request & Prim \\
-\bottomrule
-\end{tabularx}
-\end{minipage}\par\medskip
+\textbf{Mapping and data.} Industries and products: Table~\ref{tab:map-hsp}; data, providers and access: Table~\ref{tab:data-hsp} (Annex~\ref{app:streams}).
 
 \textbf{Price vector} (\pv). Most flows are services, not sales. (1)~Treatment fees paid by programmes to processors (\$/t), from operator data and programme financial statements, entered as negative material prices; (2)~prices received for recycled paint (\$/L); (3)~trade unit values (\$/t) for recovered metals and glass (HS 7204, 7602, 7001) \citep{statcancimt}; (4)~solvents used as fuel valued at the fuel they displace (\$/GJ).
 
@@ -914,82 +514,9 @@ Processor costs, jobs & Contracted processors: CIC datasets or our request & Pri
 
 
 
-\begin{coltablehead}{Pharmaceuticals and sharps: key data, providers and locations.}{tab:data-pharma}
-\begin{tabularx}{\columnwidth}{@{} L{0.30} Y L{0.11} @{}}
-\toprule
-\textbf{Need} & \textbf{Provider and where held} & \textbf{Access} \\
-\midrule
-Collections, sites, costs, routes by province & HPSA reports, healthsteward.ca \citep{hpsa2023, hpsa2024cons, hpsamb2025, hpsaon2024, hpsanb2024, hpsanbplan2025} & Pub; Prim \\
-\end{tabularx}
-\end{coltablehead}
-\noindent\begin{minipage}{\columnwidth}\scriptsize\setlength{\tabcolsep}{2.5pt}
-\begin{tabularx}{\columnwidth}{@{} L{0.30} Y L{0.11} @{}}
-Quebec, Alberta, Nova Scotia programmes & SIRSAU \citep{sirsau}; ENVIRx \citep{envirx2023}; Pharmacy Association of Nova Scotia \citep{nsmdp} & Pub; Req \\
-\end{tabularx}
-\end{minipage}\par
-\noindent\begin{minipage}{\columnwidth}\scriptsize\setlength{\tabcolsep}{2.5pt}
-\begin{tabularx}{\columnwidth}{@{} L{0.30} Y L{0.11} @{}}
-Household disposal behaviour & Statistics Canada, Households and the Environment Survey; 38-10-0155 \citep{statcanhes, statcan38100155} & Pub \\
-\end{tabularx}
-\end{minipage}\par
-\noindent\begin{minipage}{\columnwidth}\scriptsize\setlength{\tabcolsep}{2.5pt}
-\begin{tabularx}{\columnwidth}{@{} L{0.30} Y L{0.11} @{}}
-Disposal costs (\$/kg) & Contracted incinerators and haulers: CIC datasets or our request & Prim \\
-\end{tabularx}
-\end{minipage}\par
-\noindent\begin{minipage}{\columnwidth}\scriptsize\setlength{\tabcolsep}{2.5pt}
-\begin{tabularx}{\columnwidth}{@{} L{0.30} Y L{0.11} @{}}
-Medicine use (consumption proxy) & CIHI, NPDUIS \citep{cihinpduis} & Req \\
-\end{tabularx}
-\end{minipage}\par
-\noindent\begin{minipage}{\columnwidth}\scriptsize\setlength{\tabcolsep}{2.5pt}
-\begin{tabularx}{\columnwidth}{@{} L{0.30} Y L{0.11} @{}}
-Reusable containers; treatment benchmarks & Daniels Health \citep{danielshealth}; WHO \citep{who2025pharma} & Pub \\
-\bottomrule
-\end{tabularx}
-\end{minipage}\par\medskip
+\textbf{Mapping and data.} Industries and products: Table~\ref{tab:map-pharma}; data, providers and access: Table~\ref{tab:data-pharma} (Annex~\ref{app:streams}).
 
 \textbf{Price vector} (\pv). No material value: the price is the disposal cost (\$/kg), from HPSA programme costs and operator data, entered as a negative price. Pharmacy handling is valued at any programme reimbursement (\$/kg). Reusable containers are priced per container cycle (\$/cycle), and secondary pellets from damaged containers at their realised sale price (\$/t).
-
-\begin{coltablehead}{Pharmaceuticals and sharps: functions, NAICS and products.}{tab:map-pharma}
-\begin{tabularx}{\columnwidth}{@{} L{0.27} L{0.33} Y @{}}
-\toprule
-\textbf{Function} & \textbf{NAICS} & \textbf{Product / HS} \\
-\midrule
-Stewardship administration & 813910 & Programme services \\
-\end{tabularx}
-\end{coltablehead}
-\noindent\begin{minipage}{\columnwidth}\scriptsize\setlength{\tabcolsep}{2.5pt}
-\begin{tabularx}{\columnwidth}{@{} L{0.27} L{0.33} Y @{}}
-Collection points & 446110 (pharmacies) & Handling services \\
-\end{tabularx}
-\end{minipage}\par
-\noindent\begin{minipage}{\columnwidth}\scriptsize\setlength{\tabcolsep}{2.5pt}
-\begin{tabularx}{\columnwidth}{@{} L{0.27} L{0.33} Y @{}}
-Collection, reverse logistics & 562110; 484 & Hazardous waste transport \\
-\end{tabularx}
-\end{minipage}\par
-\noindent\begin{minipage}{\columnwidth}\scriptsize\setlength{\tabcolsep}{2.5pt}
-\begin{tabularx}{\columnwidth}{@{} L{0.27} L{0.33} Y @{}}
-Incineration, autoclaving & 562210 & 3006.92 waste pharmaceuticals \\
-\end{tabularx}
-\end{minipage}\par
-\noindent\begin{minipage}{\columnwidth}\scriptsize\setlength{\tabcolsep}{2.5pt}
-\begin{tabularx}{\columnwidth}{@{} L{0.27} L{0.33} Y @{}}
-Container reprocessing & 562, 561 & Reusable containers \\
-\end{tabularx}
-\end{minipage}\par
-\noindent\begin{minipage}{\columnwidth}\scriptsize\setlength{\tabcolsep}{2.5pt}
-\begin{tabularx}{\columnwidth}{@{} L{0.27} L{0.33} Y @{}}
-Material recovery & 562920; 3252, 3261 & Secondary pellets \\
-\end{tabularx}
-\end{minipage}\par
-\noindent\begin{minipage}{\columnwidth}\scriptsize\setlength{\tabcolsep}{2.5pt}
-\begin{tabularx}{\columnwidth}{@{} L{0.27} L{0.33} Y @{}}
-Useful energy & 2211 & Heat, power \\
-\bottomrule
-\end{tabularx}
-\end{minipage}\par\medskip
 
 \textbf{Double-counting and other notes.} Only activity added by the programme counts: pharmacies' retail output is not attributed to the stream. Sharps containers bought by the programme are intermediate inputs. Each tonne is tracked once through treatment, and verified secondary output is kept separate from destruction.
 
@@ -1003,60 +530,7 @@ Useful energy & 2211 & Heat, power \\
 
 \textbf{Why an input-output circular economy approach fits.} Value is spread across used-parts trade, scrap metal and steel-making, and the steel end market is concentrated. Scrap-based electric arc furnace mills operate in Alberta (Edmonton), Manitoba (Selkirk), Ontario (Whitby, Cambridge, Welland, L'Orignal) and Quebec (Contrecoeur) \citep{eccsteel}; ArcelorMittal's Contrecoeur complex processes up to one million tonnes of steel scrap a year \citep{arcelormittalqc}; and US Midwest mills buy up to about 1.8~Mt of Ontario ferrous scrap a year \citep{recyclingtodaysteel}. Hulks dismantled in one province are therefore melted in another, or exported, and the model follows each.
 
-\begin{coltablehead}{Automotive recovery: functions, NAICS and products.}{tab:map-auto}
-\begin{tabularx}{\columnwidth}{@{} L{0.27} L{0.33} Y @{}}
-\toprule
-\textbf{Function} & \textbf{NAICS} & \textbf{Product / HS} \\
-\midrule
-Dismantling, used parts & 415390 & Used parts \\
-\end{tabularx}
-\end{coltablehead}
-\noindent\begin{minipage}{\columnwidth}\scriptsize\setlength{\tabcolsep}{2.5pt}
-\begin{tabularx}{\columnwidth}{@{} L{0.27} L{0.33} Y @{}}
-Shredding, metal brokerage & 418110, 562920 & 7204 ferrous scrap \\
-\end{tabularx}
-\end{minipage}\par
-\noindent\begin{minipage}{\columnwidth}\scriptsize\setlength{\tabcolsep}{2.5pt}
-\begin{tabularx}{\columnwidth}{@{} L{0.27} L{0.33} Y @{}}
-Steel end market & 331110 & Steel \\
-\end{tabularx}
-\end{minipage}\par
-\noindent\begin{minipage}{\columnwidth}\scriptsize\setlength{\tabcolsep}{2.5pt}
-\begin{tabularx}{\columnwidth}{@{} L{0.27} L{0.33} Y @{}}
-Non-ferrous end market & 3314 & 7404, 7602 \\
-\bottomrule
-\end{tabularx}
-\end{minipage}\par\medskip
-
-\begin{coltablehead}{Automotive recovery: key data, providers and locations.}{tab:data-auto}
-\begin{tabularx}{\columnwidth}{@{} L{0.30} Y L{0.11} @{}}
-\toprule
-\textbf{Need} & \textbf{Provider and where held} & \textbf{Access} \\
-\midrule
-Vehicles retired by province & Statistics Canada, vehicle registrations, 23-10-0308 (fleet change) \citep{statcanvehreg} & Pub \\
-\end{tabularx}
-\end{coltablehead}
-\noindent\begin{minipage}{\columnwidth}\scriptsize\setlength{\tabcolsep}{2.5pt}
-\begin{tabularx}{\columnwidth}{@{} L{0.30} Y L{0.11} @{}}
-Dismantler revenue, costs, jobs & Automotive Recyclers of Canada and provincial associations \citep{arcsite}: CIC datasets or our request & Prim \\
-\end{tabularx}
-\end{minipage}\par
-\noindent\begin{minipage}{\columnwidth}\scriptsize\setlength{\tabcolsep}{2.5pt}
-\begin{tabularx}{\columnwidth}{@{} L{0.30} Y L{0.11} @{}}
-Material yields per vehicle & \citet{sawyer2009}; \citet{arc2022} & Pub \\
-\end{tabularx}
-\end{minipage}\par
-\noindent\begin{minipage}{\columnwidth}\scriptsize\setlength{\tabcolsep}{2.5pt}
-\begin{tabularx}{\columnwidth}{@{} L{0.30} Y L{0.11} @{}}
-Used oil, filters, antifreeze & SOGHU (QC) and provincial used oil associations: annual reports \citep{soghu} & Pub \\
-\end{tabularx}
-\end{minipage}\par
-\noindent\begin{minipage}{\columnwidth}\scriptsize\setlength{\tabcolsep}{2.5pt}
-\begin{tabularx}{\columnwidth}{@{} L{0.30} Y L{0.11} @{}}
-Steel end market & ASM for 331110 \citep{statcanasm}; EAF mill list \citep{eccsteel}; trade HS 7204 \citep{statcancimt} & Pub \\
-\bottomrule
-\end{tabularx}
-\end{minipage}\par\medskip
+\textbf{Mapping and data.} Industries and products: Table~\ref{tab:map-auto}; data, providers and access: Table~\ref{tab:data-auto} (Annex~\ref{app:streams}).
 
 \textbf{Price vector} (\pv). (1)~Hulk and scrap prices received by dismantlers and shredders (\$/t); (2)~trade unit values (\$/t) for HS 7204, 7404 and 7602 \citep{statcancimt}, and the scrap components of the RMPI \citep{statcan2026rmpi}; (3)~used-parts revenue per vehicle (\$/vehicle) from the dismantler survey; (4)~catalytic converters valued at platinum-group metal content (g/unit) $\times$ price (\$/g) $\times$ payable share (\%).
 
@@ -1078,70 +552,7 @@ Steel end market & ASM for 331110 \citep{statcanasm}; EAF mill list \citep{eccst
 
 \textbf{Why an input-output circular economy approach fits.} Saskatchewan grain bags go mainly to Alberta and partly to the United States \citep{cleanfarmssk2022}; Alberta's processors are at Bashaw and near Bassano, with twine sent to US recyclers \citep{aprg2023, producerbashaw}; and Prince Edward Island's containers move through New Brunswick to Quebec or Ontario \citep{cleanfarmsplan2024}. Waste arising in one province is processed in another; 2023 shipments will be checked with Cleanfarms and the processors. Seasonal, dispersed and contaminated films need distinct logistics, washing and pelletising, which the IPEEWIO model links to suppliers and secondary-polymer markets \citep{nakamura2002, lenzen2014}. My input-output and bioenergy work for Agriculture and Agri-Food Canada, Natural Resources Canada and BioFuelNet \citep{mukhopadhyay2011ethanol, mukhopadhyay2017biofuel} allows the other two pillars to be added later.
 
-\begin{coltablehead}{Agricultural stewardship: functions, NAICS and products.}{tab:map-ag}
-\begin{tabularx}{\columnwidth}{@{} L{0.27} L{0.33} Y @{}}
-\toprule
-\textbf{Function} & \textbf{NAICS} & \textbf{Product / HS} \\
-\midrule
-Programme administration & 813910 & Stewardship services \\
-\end{tabularx}
-\end{coltablehead}
-\noindent\begin{minipage}{\columnwidth}\scriptsize\setlength{\tabcolsep}{2.5pt}
-\begin{tabularx}{\columnwidth}{@{} L{0.27} L{0.33} Y @{}}
-Collection sites, transport & 562110; 484; farm-supply retail & Collection services \\
-\end{tabularx}
-\end{minipage}\par
-\noindent\begin{minipage}{\columnwidth}\scriptsize\setlength{\tabcolsep}{2.5pt}
-\begin{tabularx}{\columnwidth}{@{} L{0.27} L{0.33} Y @{}}
-Sorting, washing, baling & 562920 & Bales \\
-\end{tabularx}
-\end{minipage}\par
-\noindent\begin{minipage}{\columnwidth}\scriptsize\setlength{\tabcolsep}{2.5pt}
-\begin{tabularx}{\columnwidth}{@{} L{0.27} L{0.33} Y @{}}
-Brokerage & 418190 & 3915 \\
-\end{tabularx}
-\end{minipage}\par
-\noindent\begin{minipage}{\columnwidth}\scriptsize\setlength{\tabcolsep}{2.5pt}
-\begin{tabularx}{\columnwidth}{@{} L{0.27} L{0.33} Y @{}}
-Pelletising, end markets & 325991, 3261 & Recycled resin, products \\
-\end{tabularx}
-\end{minipage}\par
-\noindent\begin{minipage}{\columnwidth}\scriptsize\setlength{\tabcolsep}{2.5pt}
-\begin{tabularx}{\columnwidth}{@{} L{0.27} L{0.33} Y @{}}
-Safe treatment of chemicals & 562210 & Destruction services \\
-\bottomrule
-\end{tabularx}
-\end{minipage}\par\medskip
-
-\begin{coltablehead}{Agricultural stewardship: key data, providers and locations.}{tab:data-ag}
-\begin{tabularx}{\columnwidth}{@{} L{0.30} Y L{0.11} @{}}
-\toprule
-\textbf{Need} & \textbf{Provider and where held} & \textbf{Access} \\
-\midrule
-Generation by plastic type and province & Cleanfarms characterisation study, cleanfarms.ca \citep{cleanfarms2021} & Pub \\
-\end{tabularx}
-\end{coltablehead}
-\noindent\begin{minipage}{\columnwidth}\scriptsize\setlength{\tabcolsep}{2.5pt}
-\begin{tabularx}{\columnwidth}{@{} L{0.30} Y L{0.11} @{}}
-Programme tonnes, rates, costs and routes & Cleanfarms annual report and programme plan \citep{cleanfarms2024ar, cleanfarms2024, cleanfarmsplan2024}; AgriR\'ECUP (QC); Saskatchewan grain bag programme \citep{cleanfarmssk2021, cleanfarmssk2022} & Pub; Prim \\
-\end{tabularx}
-\end{minipage}\par
-\noindent\begin{minipage}{\columnwidth}\scriptsize\setlength{\tabcolsep}{2.5pt}
-\begin{tabularx}{\columnwidth}{@{} L{0.30} Y L{0.11} @{}}
-Processor locations, yields, prices & Reprocessors \citep{aprg2023, producerbashaw}: CIC datasets or our request & Pub; Prim \\
-\end{tabularx}
-\end{minipage}\par
-\noindent\begin{minipage}{\columnwidth}\scriptsize\setlength{\tabcolsep}{2.5pt}
-\begin{tabularx}{\columnwidth}{@{} L{0.30} Y L{0.11} @{}}
-Farm counts to scale generation & Statistics Canada, Census of Agriculture \citep{statcancensusag} & Pub \\
-\end{tabularx}
-\end{minipage}\par
-\noindent\begin{minipage}{\columnwidth}\scriptsize\setlength{\tabcolsep}{2.5pt}
-\begin{tabularx}{\columnwidth}{@{} L{0.30} Y L{0.11} @{}}
-Plastic flows (reconciliation) & Statistics Canada, physical flow account for plastic \citep{statcanplastic} & Pub \\
-\bottomrule
-\end{tabularx}
-\end{minipage}\par\medskip
+\textbf{Mapping and data.} Industries and products: Table~\ref{tab:map-ag}; data, providers and access: Table~\ref{tab:data-ag} (Annex~\ref{app:streams}).
 
 \textbf{Price vector} (\pv). (1)~Prices or gate fees agreed with reprocessors (\$/t), from Cleanfarms or reprocessors; (2)~trade unit values (\$/t) for HS 3915.10 (polyethylene) \citep{statcancimt}; (3)~processing costs (\$/t) in Cleanfarms' programme reports where no sale occurs \citep{cleanfarms2024ar}. Container counts are converted to tonnes using tare weights (kg/unit).
 
@@ -1163,85 +574,7 @@ Plastic flows (reconciliation) & Statistics Canada, physical flow account for pl
 
 \textbf{Why an input-output circular economy approach fits.} Interprovincial food trade was \$45.89 billion in 2022 \citep{cfia2026}, and Ontario and Quebec grew 89\% of Canada's field vegetables in 2023 \citep{aafcveg2026}, so food wasted in one province was often grown in another \citep{bajaj2025}. Rescued food also crosses provincial lines through Food Banks Canada's National Food Sharing System \citep{fbcnfss}. Rescue, composting, anaerobic digestion and feed recovery each have distinct inputs and outputs, which the IPEEWIO model links to provincial suppliers and buyers \citep{reynolds2015, norouzi2022, nakamura2002, lenzen2014}; composting's 18--20\% footprint reduction \citep{thapa2022} informs the sensitivity analysis. Food trade is not evidence of waste shipments, so waste movements will be checked with operators. My bioenergy and food-versus-fuel work covers the energy side \citep{prabhu2025ethanol}.
 
-\begin{coltablehead}{Food salvage and organics: functions, NAICS and products.}{tab:map-org}
-\begin{tabularx}{\columnwidth}{@{} L{0.27} L{0.33} Y @{}}
-\toprule
-\textbf{Function} & \textbf{NAICS} & \textbf{Product / HS} \\
-\midrule
-Food rescue & 624210; 413 & Rescued food (transfer) \\
-\end{tabularx}
-\end{coltablehead}
-\noindent\begin{minipage}{\columnwidth}\scriptsize\setlength{\tabcolsep}{2.5pt}
-\begin{tabularx}{\columnwidth}{@{} L{0.27} L{0.33} Y @{}}
-Organics collection, transport & 562110; 484; municipal government & Collection services \\
-\end{tabularx}
-\end{minipage}\par
-\noindent\begin{minipage}{\columnwidth}\scriptsize\setlength{\tabcolsep}{2.5pt}
-\begin{tabularx}{\columnwidth}{@{} L{0.27} L{0.33} Y @{}}
-Composting & 562210; 3253 & Compost; 3101 \\
-\end{tabularx}
-\end{minipage}\par
-\noindent\begin{minipage}{\columnwidth}\scriptsize\setlength{\tabcolsep}{2.5pt}
-\begin{tabularx}{\columnwidth}{@{} L{0.27} L{0.33} Y @{}}
-Anaerobic digestion & 562210; 221119; 2212 & Biogas, RNG \\
-\end{tabularx}
-\end{minipage}\par
-\noindent\begin{minipage}{\columnwidth}\scriptsize\setlength{\tabcolsep}{2.5pt}
-\begin{tabularx}{\columnwidth}{@{} L{0.27} L{0.33} Y @{}}
-Sorting, preprocessing & 562920 & Prepared feedstock \\
-\end{tabularx}
-\end{minipage}\par
-\noindent\begin{minipage}{\columnwidth}\scriptsize\setlength{\tabcolsep}{2.5pt}
-\begin{tabularx}{\columnwidth}{@{} L{0.27} L{0.33} Y @{}}
-Feed recovery & 3111 & Animal feed \\
-\end{tabularx}
-\end{minipage}\par
-\noindent\begin{minipage}{\columnwidth}\scriptsize\setlength{\tabcolsep}{2.5pt}
-\begin{tabularx}{\columnwidth}{@{} L{0.27} L{0.33} Y @{}}
-Residual landfill (reference only) & 562210 & Not circular output \\
-\bottomrule
-\end{tabularx}
-\end{minipage}\par\medskip
-
-\begin{coltablehead}{Food salvage and organics: key data, providers and locations.}{tab:data-org}
-\begin{tabularx}{\columnwidth}{@{} L{0.30} Y L{0.11} @{}}
-\toprule
-\textbf{Need} & \textbf{Provider and where held} & \textbf{Access} \\
-\midrule
-Disposal and organics diverted by province & Statistics Canada, 38-10-0032, 38-10-0179 \citep{statcandisposal, statcandiversion} & Pub \\
-\end{tabularx}
-\end{coltablehead}
-\noindent\begin{minipage}{\columnwidth}\scriptsize\setlength{\tabcolsep}{2.5pt}
-\begin{tabularx}{\columnwidth}{@{} L{0.30} Y L{0.11} @{}}
-Food share of residual waste & ECCC, National waste characterisation report \citep{ecccwastechar} & Pub \\
-\end{tabularx}
-\end{minipage}\par
-\noindent\begin{minipage}{\columnwidth}\scriptsize\setlength{\tabcolsep}{2.5pt}
-\begin{tabularx}{\columnwidth}{@{} L{0.30} Y L{0.11} @{}}
-Municipal organics tonnes and costs & RPRA Datacall (ON) \citep{rpradatacall}; Statistics Canada 10-10-0173 \citep{statcanmunicipal} & Pub \\
-\end{tabularx}
-\end{minipage}\par
-\noindent\begin{minipage}{\columnwidth}\scriptsize\setlength{\tabcolsep}{2.5pt}
-\begin{tabularx}{\columnwidth}{@{} L{0.30} Y L{0.11} @{}}
-Composting, digestion and RNG economics & Compost Council of Canada \citep{compostcouncil}; Canadian Biogas Association \citep{cba2026}; operators & Pub; Prim \\
-\end{tabularx}
-\end{minipage}\par
-\noindent\begin{minipage}{\columnwidth}\scriptsize\setlength{\tabcolsep}{2.5pt}
-\begin{tabularx}{\columnwidth}{@{} L{0.30} Y L{0.11} @{}}
-Food rescued, its value, interprovincial flows & Second Harvest \citep{gooch2024, secondharvestreports}; Food Banks Canada \citep{hungercount, fbcnfss}; Recycling Council of Alberta \citep{rca2023foodrescue} & Pub; Req \\
-\end{tabularx}
-\end{minipage}\par
-\noindent\begin{minipage}{\columnwidth}\scriptsize\setlength{\tabcolsep}{2.5pt}
-\begin{tabularx}{\columnwidth}{@{} L{0.30} Y L{0.11} @{}}
-Food supply origins & CFIA \citep{cfia2026}; Canada Food Flows \citep{bajaj2025} & Pub \\
-\end{tabularx}
-\end{minipage}\par
-\noindent\begin{minipage}{\columnwidth}\scriptsize\setlength{\tabcolsep}{2.5pt}
-\begin{tabularx}{\columnwidth}{@{} L{0.30} Y L{0.11} @{}}
-Emission factors & ECCC organic waste GHG calculator \citep{eccc2022calc}; \citet{thapa2022} & Pub \\
-\bottomrule
-\end{tabularx}
-\end{minipage}\par\medskip
+\textbf{Mapping and data.} Industries and products: Table~\ref{tab:map-org}; data, providers and access: Table~\ref{tab:data-org} (Annex~\ref{app:streams}).
 
 \textbf{Price vector} (\pv). (1)~Prices received for compost and digestate (\$/t) and renewable natural gas (\$/GJ), from operators and utility purchase programmes; (2)~tipping fees (\$/t), from municipalities and operators; (3)~rescued food valued at wholesale value (\$/kg), used only to report avoided waste, not as output.
 
@@ -1257,57 +590,7 @@ Emission factors & ECCC organic waste GHG calculator \citep{eccc2022calc}; \cite
 
 \textbf{Why an input-output circular economy approach fits.} With no PRO reporting, the stream is visible only through Statistics Canada's waste surveys and the industry accounts, which is where an input-output approach starts. ICI scrap moves to the same concentrated end markets as streams~i and~vii, such as the electric arc furnace mills in four provinces \citep{eccsteel}, so the interprovincial model attributes its value added where materials are used.
 
-\begin{coltablehead}{Non-regulated ICI recycling: functions, NAICS and products.}{tab:map-ici}
-\begin{tabularx}{\columnwidth}{@{} L{0.27} L{0.33} Y @{}}
-\toprule
-\textbf{Function} & \textbf{NAICS} & \textbf{Product / HS} \\
-\midrule
-Commercial collection & 562110 & Collection services \\
-\end{tabularx}
-\end{coltablehead}
-\noindent\begin{minipage}{\columnwidth}\scriptsize\setlength{\tabcolsep}{2.5pt}
-\begin{tabularx}{\columnwidth}{@{} L{0.27} L{0.33} Y @{}}
-Sorting, processing & 562920 & Bales, scrap \\
-\end{tabularx}
-\end{minipage}\par
-\noindent\begin{minipage}{\columnwidth}\scriptsize\setlength{\tabcolsep}{2.5pt}
-\begin{tabularx}{\columnwidth}{@{} L{0.27} L{0.33} Y @{}}
-Brokerage & 4181 & 4707, 3915, 7204 \\
-\end{tabularx}
-\end{minipage}\par
-\noindent\begin{minipage}{\columnwidth}\scriptsize\setlength{\tabcolsep}{2.5pt}
-\begin{tabularx}{\columnwidth}{@{} L{0.27} L{0.33} Y @{}}
-End markets & As streams i and vii & --- \\
-\bottomrule
-\end{tabularx}
-\end{minipage}\par\medskip
-
-
-
-\begin{coltablehead}{Non-regulated ICI recycling: key data, providers and locations.}{tab:data-ici}
-\begin{tabularx}{\columnwidth}{@{} L{0.30} Y L{0.11} @{}}
-\toprule
-\textbf{Need} & \textbf{Provider and where held} & \textbf{Access} \\
-\midrule
-Non-residential tonnes by material and province & Statistics Canada, Waste Management Survey \citep{statcan2026nonres, statcandiversion} & Pub \\
-\end{tabularx}
-\end{coltablehead}
-\noindent\begin{minipage}{\columnwidth}\scriptsize\setlength{\tabcolsep}{2.5pt}
-\begin{tabularx}{\columnwidth}{@{} L{0.30} Y L{0.11} @{}}
-Private recycler revenue and costs & Statistics Canada, Waste Management Industry Survey, business sector \citep{statcanwms}; short processor survey & Pub; Prim \\
-\end{tabularx}
-\end{minipage}\par
-\noindent\begin{minipage}{\columnwidth}\scriptsize\setlength{\tabcolsep}{2.5pt}
-\begin{tabularx}{\columnwidth}{@{} L{0.30} Y L{0.11} @{}}
-Composition of ICI waste & ECCC \citep{ecccwastechar}; RECYC-QU\'EBEC Bilan \citep{recycquebecbilan} & Pub \\
-\end{tabularx}
-\end{minipage}\par
-\noindent\begin{minipage}{\columnwidth}\scriptsize\setlength{\tabcolsep}{2.5pt}
-\begin{tabularx}{\columnwidth}{@{} L{0.30} Y L{0.11} @{}}
-Policy context and gaps & Auditor General of Ontario \citep{auditoron2021} & Pub \\
-\bottomrule
-\end{tabularx}
-\end{minipage}\par\medskip
+\textbf{Mapping and data.} Industries and products: Table~\ref{tab:map-ici}; data, providers and access: Table~\ref{tab:data-ici} (Annex~\ref{app:streams}).
 
 \textbf{Price vector} (\pv). (1)~Prices from the processor survey (\$/t); (2)~trade unit values (\$/t) for HS 4707, 3915, 7204 and 7602 \citep{statcancimt}; (3)~scrap components of the RMPI \citep{statcan2026rmpi}.
 
@@ -1354,12 +637,12 @@ T8 Final report, datasets, code, dashboard tables, deck, technical appendix & 1 
 
 \textbf{Kakali Mukhopadhyay, lead economist (RFP 8.i).} Associate Professor, McGill University, and former Professor of Economics at the Gokhale Institute of Politics and Economics, Pune; PhD in energy and environmental economics, Jadavpur University. She has more than 110 publications, including seven books. Her input-output work on waste and pollution includes water pollution and abatement \citep{mukhopadhyay2012water, chakraborty2014water}, wastewater accounting \citep{mukhopadhyay2019wastewater}, the emergence of a waste-to-energy sector in an input-output framework \citep{ajatasatru2024wte}, a zero-waste circular model for municipal solid waste \citep{mastakar2019}, a food-energy-water nexus footprint \citep{mukhopadhyay2023few}, a circular economy assessment of solar photovoltaics \citep{prabhu2022pv}, and pollution embodied in trade \citep{dietzenbacher2007}. Her Canadian work includes input-output studies of the ethanol and biodiesel sectors \citep{mukhopadhyay2011ethanol, mukhopadhyay2017biofuel} and a CGE assessment of the Trans-Pacific Partnership \citep{mukhopadhyay2018tpp}; her recent hybrid IO-LCA, LCA and scenario work covers renewable energy, wind and solar power, electric vehicles and ethanol \citep{prabhu2023re, prabhu2022wind, prabhu2022pv, prabhu2024ev, prabhu2025ethanol}. She directed the first regional supply and use table for the state of Maharashtra and is a senior advisor to the E3-India model \citep{mukhopadhyay2021e3}. She has delivered studies for Agriculture and Agri-Food Canada, Natural Resources Canada, BioFuelNet Canada and the Public Health Agency of Canada, and for UNEP, UN-ESCAP, UNCTAD and the Asian Development Bank.
 
-\textbf{Carl Swanson, circular economy and resource systems lead (RFP 8.ii).} He has performed extensive input-output, multi-regional input-output and computable general equilibrium analysis.
+\textbf{Carl Swanson, circular economy and resource systems lead (RFP 8.ii).} Energy and environmental economist (MSc in Agricultural Economics and BA in Economics, McGill University) specialising in computable general equilibrium (CGE), integrated assessment (IAM), input-output (IO) and power systems modelling, in Python (Pyomo) and GAMS. In his current role in model development and quantitative research, he carries out environmental, energy and trade policy analysis with CGE models and IAMs, including net-zero scenarios, energy supply disruptions and trade measures. He has developed land-use, crop and bioenergy detail and new approaches to technology adoption in a multi-region, multi-sector CGE model, estimated stochastic agricultural output and climate damage functions, and is linking a capacity expansion model with a multi-provincial Canadian CGE model. He is working on several IO projects that bear directly on this study: data-centre buildout, its emissions and its future e-waste, with Kakali Mukhopadhyay \citep{swanson2026dc}, the source of the server e-waste estimate in stream~ii; disaggregating interprovincial trade flows in Canada's provincial IO tables beyond the proportionality assumption, with Esmaeil Izadi (University of Victoria), the same flows that carry recycling value between provinces here (\secref{sec:base}); biojet adoption and petroleum supply-chain vulnerability, with the OECD; and, as co-author with Daria Mytnik and Kakali Mukhopadhyay, renewable electricity expansion and the energy trilemma in the Baltic States. With Kakali Mukhopadhyay he is also assessing Canada's import quota on Chinese electric vehicles in a net-zero CGE setting. His paper with Kakali Mukhopadhyay and Eric Stewart on precision agriculture and biofuel pass-through has been accepted at \emph{Biomass and Bioenergy} \citep{swanson2026pa}; he presented this work at the Canadian Economics Association conference (2025) and the International Input-Output Association conference (2026), and is a member of both associations.
 
 \textbf{Research assistants (2).} Modelling and data collection across all streams, under Kakali Mukhopadhyay's supervision.
 
 %=====================================================================
-\section{Project examples}
+\section{Relevant Projects and Publications}
 \label{sec:examples}
 
 \begin{coltablehead}{Relevant projects.}{tab:examples}
@@ -1381,6 +664,15 @@ Consequential LCA of Wood Pellets in Greenhouse Vegetable Production & Linking E
 \bottomrule
 \end{tabularx}
 \end{minipage}\par\medskip
+
+\textbf{Recent publications.} These recent papers further show the team's expertise in circular economy, waste management and environmental-economic modelling:
+\begin{itemize}\setlength{\itemsep}{1pt}
+\item Mastakar, P., Mastakar, V., \& Mukhopadhyay, K. (2026). Assessing the viability of MSWM and measuring its abatement costs: A case study in Maharashtra. \emph{International Journal of Green Economics} \citep{mastakar2026}.
+\item Prabhu, V. S., \& Mukhopadhyay, K. (2024). The economic and environmental consequences of electric vehicle transition in India. \emph{Energy for Sustainable Development}, 81 \citep{prabhu2024ev}.
+\item Prabhu, V. S., \& Mukhopadhyay, K. (2023). Macro-economic impacts of renewable energy transition in India: An input-output LCA approach. \emph{Energy for Sustainable Development}, 74, 396--414 \citep{prabhu2023re}.
+\item Prabhu, V. S., Shrivastava, S., \& Mukhopadhyay, K. (2022). Life cycle assessment of solar photovoltaic in India: A circular economy approach. \emph{Circular Economy and Sustainability}, 2, 507--534 \citep{prabhu2022pv}.
+\item Swanson, C., Mukhopadhyay, K., \& Stewart, E. (2026). Precision agriculture and biofuel pass-through: how food and fuel can feed a Canadian net-zero world. \emph{Biomass and Bioenergy}, accepted \citep{swanson2026pa}.
+\end{itemize}
 
 %=====================================================================
 \section{Ownership, software, data licences and restrictions}
@@ -1485,6 +777,10 @@ Before contract award, each team member will disclose to CIC any current or rece
 
 \textbf{Committees.} We present the framework (January) and preliminary results (March) to CIC's Steering and Research Advisory Committees and record how their input was used.
 
+\end{multicols}
+\clearpage
+\begin{multicols}{2}
+\raggedcolumns
 %=====================================================================
 \appendix
 \renewcommand{\thesection}{\Alph{section}}
@@ -1504,6 +800,747 @@ Before contract award, each team member will disclose to CIC any current or rece
 \textbf{What will CIC be able to update independently?} All of it: the pipeline, input files and estimation scripts are delivered (\secref{sec:software}, \secref{sec:licences}).
 
 \textbf{What are the three largest methodological risks by March 2027?} Data access, separating recycling from broad industries, and the transition year (\secref{sec:risks}).
+
+%=====================================================================
+\section{Stream mapping and data tables}
+\label{app:streams}
+
+For each stream, the first table maps functions to NAICS industries and products (HS codes where relevant) and the second lists the data needed, who holds them and how they are accessed (Pub = public; Req = on request; Prim = primary collection, under NDA where confidential; Paid = subscription).
+
+\begin{coltablehead}{Packaging and printed paper: functions, NAICS and products.}{tab:map-ppp}
+\begin{tabularx}{\columnwidth}{@{} L{0.27} L{0.33} Y @{}}
+\toprule
+\textbf{Function} & \textbf{NAICS} & \textbf{Product / HS} \\
+\midrule
+Curbside and depot collection & 562110; municipal government & Collection services \\
+\end{tabularx}
+\end{coltablehead}
+\noindent\begin{minipage}{\columnwidth}\scriptsize\setlength{\tabcolsep}{2.5pt}
+\begin{tabularx}{\columnwidth}{@{} L{0.27} L{0.33} Y @{}}
+Deposit depots, MRFs & 562920 & Sorting services; bales \\
+\end{tabularx}
+\end{minipage}\par
+\noindent\begin{minipage}{\columnwidth}\scriptsize\setlength{\tabcolsep}{2.5pt}
+\begin{tabularx}{\columnwidth}{@{} L{0.27} L{0.33} Y @{}}
+Brokerage & 418120 (paper), 418190 & 4707, 3915 \\
+\end{tabularx}
+\end{minipage}\par
+\noindent\begin{minipage}{\columnwidth}\scriptsize\setlength{\tabcolsep}{2.5pt}
+\begin{tabularx}{\columnwidth}{@{} L{0.27} L{0.33} Y @{}}
+Paper end markets & 3221 & 4707 recovered paper \\
+\end{tabularx}
+\end{minipage}\par
+\noindent\begin{minipage}{\columnwidth}\scriptsize\setlength{\tabcolsep}{2.5pt}
+\begin{tabularx}{\columnwidth}{@{} L{0.27} L{0.33} Y @{}}
+Glass, aluminum end markets & 327214, 3313 & 7001 cullet; 7602 scrap \\
+\end{tabularx}
+\end{minipage}\par
+\noindent\begin{minipage}{\columnwidth}\scriptsize\setlength{\tabcolsep}{2.5pt}
+\begin{tabularx}{\columnwidth}{@{} L{0.27} L{0.33} Y @{}}
+Plastics end markets & 325991, 3261 & 3915 \\
+\bottomrule
+\end{tabularx}
+\end{minipage}\par\medskip
+
+\begin{coltablehead}{Packaging and printed paper: key data, providers and locations.}{tab:data-ppp}
+\begin{tabularx}{\columnwidth}{@{} L{0.30} Y L{0.11} @{}}
+\toprule
+\textbf{Need} & \textbf{Provider and where held} & \textbf{Access} \\
+\midrule
+Ontario tonnes and municipal costs by function (pre-transition) & RPRA, Datacall reports, rpra.ca \citep{rpradatacall} & Pub; Req \\
+\end{tabularx}
+\end{coltablehead}
+\noindent\begin{minipage}{\columnwidth}\scriptsize\setlength{\tabcolsep}{2.5pt}
+\begin{tabularx}{\columnwidth}{@{} L{0.30} Y L{0.11} @{}}
+Ontario producer supply and performance & RPRA Registry, Blue Box reports, rpra.ca \citep{rpradatacall} & Pub; Req \\
+\end{tabularx}
+\end{minipage}\par
+\noindent\begin{minipage}{\columnwidth}\scriptsize\setlength{\tabcolsep}{2.5pt}
+\begin{tabularx}{\columnwidth}{@{} L{0.30} Y L{0.11} @{}}
+Ontario and other provinces' programme costs & Circular Materials, annual reports, circularmaterials.ca \citep{circularmaterials} & Pub; Prim \\
+\end{tabularx}
+\end{minipage}\par
+\noindent\begin{minipage}{\columnwidth}\scriptsize\setlength{\tabcolsep}{2.5pt}
+\begin{tabularx}{\columnwidth}{@{} L{0.30} Y L{0.11} @{}}
+BC tonnes, recovery, end markets, audited costs & Recycle BC, annual reports, recyclebc.ca \citep{recyclebc2023, recyclebc2024} & Pub \\
+\end{tabularx}
+\end{minipage}\par
+\noindent\begin{minipage}{\columnwidth}\scriptsize\setlength{\tabcolsep}{2.5pt}
+\begin{tabularx}{\columnwidth}{@{} L{0.30} Y L{0.11} @{}}
+Quebec curbside costs and tonnes & \'Eco Entreprises Qu\'ebec (eeq.ca) \citep{eeq}; RECYC-QU\'EBEC, Bilan \citep{recycquebecbilan} & Pub; Req \\
+\end{tabularx}
+\end{minipage}\par
+\noindent\begin{minipage}{\columnwidth}\scriptsize\setlength{\tabcolsep}{2.5pt}
+\begin{tabularx}{\columnwidth}{@{} L{0.30} Y L{0.11} @{}}
+Deposit tonnes, handling fees, unredeemed deposits & Consignaction (QC); Return-It (BC); ABCMB (AB); SARCAN (SK); Divert NS; The Beer Store (ON): annual reports \citep{depositops} & Pub; Prim \\
+\end{tabularx}
+\end{minipage}\par
+\noindent\begin{minipage}{\columnwidth}\scriptsize\setlength{\tabcolsep}{2.5pt}
+\begin{tabularx}{\columnwidth}{@{} L{0.30} Y L{0.11} @{}}
+Operator costs, jobs, prices & MRFs, haulers, mills: CIC datasets or our request & Prim \\
+\bottomrule
+\end{tabularx}
+\end{minipage}\par\medskip
+
+\begin{coltablehead}{Plastics: functions, NAICS and products.}{tab:map-plastics}
+\begin{tabularx}{\columnwidth}{@{} L{0.27} L{0.33} Y @{}}
+\toprule
+\textbf{Function} & \textbf{NAICS} & \textbf{Product / HS} \\
+\midrule
+Sorting & 562920 & Bales by resin \\
+\end{tabularx}
+\end{coltablehead}
+\noindent\begin{minipage}{\columnwidth}\scriptsize\setlength{\tabcolsep}{2.5pt}
+\begin{tabularx}{\columnwidth}{@{} L{0.27} L{0.33} Y @{}}
+Brokerage & 418190 & 3915 \\
+\end{tabularx}
+\end{minipage}\par
+\noindent\begin{minipage}{\columnwidth}\scriptsize\setlength{\tabcolsep}{2.5pt}
+\begin{tabularx}{\columnwidth}{@{} L{0.27} L{0.33} Y @{}}
+Reprocessing (flake, pellet) & 325991 & Recycled resin \\
+\end{tabularx}
+\end{minipage}\par
+\noindent\begin{minipage}{\columnwidth}\scriptsize\setlength{\tabcolsep}{2.5pt}
+\begin{tabularx}{\columnwidth}{@{} L{0.27} L{0.33} Y @{}}
+End markets & 3261; 325210 (resin) & Plastic products \\
+\bottomrule
+\end{tabularx}
+\end{minipage}\par\medskip
+
+\begin{coltablehead}{Plastics: key data, providers and locations.}{tab:data-plastics}
+\begin{tabularx}{\columnwidth}{@{} L{0.30} Y L{0.11} @{}}
+\toprule
+\textbf{Need} & \textbf{Provider and where held} & \textbf{Access} \\
+\midrule
+Resin flows, production to recycling, by province & Statistics Canada, physical flow account for plastic \citep{statcanplastic} & Pub \\
+\end{tabularx}
+\end{coltablehead}
+\noindent\begin{minipage}{\columnwidth}\scriptsize\setlength{\tabcolsep}{2.5pt}
+\begin{tabularx}{\columnwidth}{@{} L{0.30} Y L{0.11} @{}}
+Plastics placed on market by resin & ECCC, Federal Plastics Registry (public summaries) \citep{fpr} & Pub \\
+\end{tabularx}
+\end{minipage}\par
+\noindent\begin{minipage}{\columnwidth}\scriptsize\setlength{\tabcolsep}{2.5pt}
+\begin{tabularx}{\columnwidth}{@{} L{0.30} Y L{0.11} @{}}
+Value chain and reprocessor economics & Deloitte and Cheminfo for ECCC \citep{deloitte2019} & Pub \\
+\end{tabularx}
+\end{minipage}\par
+\noindent\begin{minipage}{\columnwidth}\scriptsize\setlength{\tabcolsep}{2.5pt}
+\begin{tabularx}{\columnwidth}{@{} L{0.30} Y L{0.11} @{}}
+Reprocessor costs, jobs, prices & Reprocessors: CIC datasets or our request; ASM for 3252, 3261 \citep{statcanasm} & Prim; Pub \\
+\bottomrule
+\end{tabularx}
+\end{minipage}\par\medskip
+
+\begin{coltablehead}{Electronics: functions, NAICS and products.}{tab:map-weee}
+\begin{tabularx}{\columnwidth}{@{} L{0.27} L{0.33} Y @{}}
+\toprule
+\textbf{Function} & \textbf{NAICS} & \textbf{Product / HS} \\
+\midrule
+Programme administration & 813910 & Stewardship services \\
+\end{tabularx}
+\end{coltablehead}
+\noindent\begin{minipage}{\columnwidth}\scriptsize\setlength{\tabcolsep}{2.5pt}
+\begin{tabularx}{\columnwidth}{@{} L{0.27} L{0.33} Y @{}}
+Collection, reverse logistics & 562110; 484, 493; retail drop-off & Collection services \\
+\end{tabularx}
+\end{minipage}\par
+\noindent\begin{minipage}{\columnwidth}\scriptsize\setlength{\tabcolsep}{2.5pt}
+\begin{tabularx}{\columnwidth}{@{} L{0.27} L{0.33} Y @{}}
+IT asset disposition, dismantling, shredding & 562920 & Fractions; circuit boards \\
+\end{tabularx}
+\end{minipage}\par
+\noindent\begin{minipage}{\columnwidth}\scriptsize\setlength{\tabcolsep}{2.5pt}
+\begin{tabularx}{\columnwidth}{@{} L{0.27} L{0.33} Y @{}}
+Brokerage & 418190 & 8549 \\
+\end{tabularx}
+\end{minipage}\par
+\noindent\begin{minipage}{\columnwidth}\scriptsize\setlength{\tabcolsep}{2.5pt}
+\begin{tabularx}{\columnwidth}{@{} L{0.27} L{0.33} Y @{}}
+Smelting, refining & 331410 & 7112, 7404 \\
+\end{tabularx}
+\end{minipage}\par
+\noindent\begin{minipage}{\columnwidth}\scriptsize\setlength{\tabcolsep}{2.5pt}
+\begin{tabularx}{\columnwidth}{@{} L{0.27} L{0.33} Y @{}}
+Hazardous fractions & 562210 & Treatment services \\
+\end{tabularx}
+\end{minipage}\par
+\noindent\begin{minipage}{\columnwidth}\scriptsize\setlength{\tabcolsep}{2.5pt}
+\begin{tabularx}{\columnwidth}{@{} L{0.27} L{0.33} Y @{}}
+Ferrous, aluminum end markets & 3311, 3312; 3313 & Secondary steel, aluminum \\
+\end{tabularx}
+\end{minipage}\par
+\noindent\begin{minipage}{\columnwidth}\scriptsize\setlength{\tabcolsep}{2.5pt}
+\begin{tabularx}{\columnwidth}{@{} L{0.27} L{0.33} Y @{}}
+Plastics recovery & 3261 & Recovered plastics \\
+\end{tabularx}
+\end{minipage}\par
+\noindent\begin{minipage}{\columnwidth}\scriptsize\setlength{\tabcolsep}{2.5pt}
+\begin{tabularx}{\columnwidth}{@{} L{0.27} L{0.33} Y @{}}
+Reuse, refurbishment & 811210 (Phase~2, reserved) & --- \\
+\bottomrule
+\end{tabularx}
+\end{minipage}\par\medskip
+
+\begin{coltablehead}{Electronics: key data, providers and locations.}{tab:data-weee}
+\begin{tabularx}{\columnwidth}{@{} L{0.30} Y L{0.11} @{}}
+\toprule
+\textbf{Need} & \textbf{Provider and where held} & \textbf{Access} \\
+\midrule
+Tonnes and programme costs by province & EPRA \citep{epra2023bc, eprabc2024, epraqc2025}; RPRA \citep{rpraeee}; ARMA \citep{arma2025}; Recycle NB \citep{recyclenb2024}; \citet{tasnim2024, hasan2024} & Pub \\
+\end{tabularx}
+\end{coltablehead}
+\noindent\begin{minipage}{\columnwidth}\scriptsize\setlength{\tabcolsep}{2.5pt}
+\begin{tabularx}{\columnwidth}{@{} L{0.30} Y L{0.11} @{}}
+Generation, stocks, lifetimes & \citet{habib2023}; \citet{mohammadi2026} & Pub \\
+\end{tabularx}
+\end{minipage}\par
+\noindent\begin{minipage}{\columnwidth}\scriptsize\setlength{\tabcolsep}{2.5pt}
+\begin{tabularx}{\columnwidth}{@{} L{0.30} Y L{0.11} @{}}
+Facility yields, costs, revenues & \citet{tutton2022}; processors: CIC datasets or our request & Pub; Prim \\
+\end{tabularx}
+\end{minipage}\par
+\noindent\begin{minipage}{\columnwidth}\scriptsize\setlength{\tabcolsep}{2.5pt}
+\begin{tabularx}{\columnwidth}{@{} L{0.30} Y L{0.11} @{}}
+Material content, yields, energy (kg/t; \%; kWh/t) & \citet{buechler2020, tanvar2020, pokhrel2020, schwartz2024, xue2015}; IEA \citep{iea2024recycling} & Pub \\
+\end{tabularx}
+\end{minipage}\par
+\noindent\begin{minipage}{\columnwidth}\scriptsize\setlength{\tabcolsep}{2.5pt}
+\begin{tabularx}{\columnwidth}{@{} L{0.30} Y L{0.11} @{}}
+Smelting cost structure & ASM for 3314 \citep{statcanasm}; Glencore \citep{glencorehorne} & Pub \\
+\end{tabularx}
+\end{minipage}\par
+\noindent\begin{minipage}{\columnwidth}\scriptsize\setlength{\tabcolsep}{2.5pt}
+\begin{tabularx}{\columnwidth}{@{} L{0.30} Y L{0.11} @{}}
+Exports of e-scrap & ECCC cross-border permits \citep{sor2021}; trade HS 8549 \citep{statcancimt, statcancec2023} & Req; Pub \\
+\end{tabularx}
+\end{minipage}\par
+\noindent\begin{minipage}{\columnwidth}\scriptsize\setlength{\tabcolsep}{2.5pt}
+\begin{tabularx}{\columnwidth}{@{} L{0.30} Y L{0.11} @{}}
+Data centres: load, capacity, server mass & CER \citep{cer2026}; \citet{swanson2026dc} & Pub \\
+\bottomrule
+\end{tabularx}
+\end{minipage}\par\medskip
+
+\begin{coltablehead}{Batteries: functions, NAICS and products.}{tab:map-batt}
+\begin{tabularx}{\columnwidth}{@{} L{0.27} L{0.33} Y @{}}
+\toprule
+\textbf{Function} & \textbf{NAICS} & \textbf{Product / HS} \\
+\midrule
+Collection, consolidation & 562110, 562920; retail & Collection services \\
+\end{tabularx}
+\end{coltablehead}
+\noindent\begin{minipage}{\columnwidth}\scriptsize\setlength{\tabcolsep}{2.5pt}
+\begin{tabularx}{\columnwidth}{@{} L{0.27} L{0.33} Y @{}}
+Sorting, brokerage & 562920, 418190 & 8549 \\
+\end{tabularx}
+\end{minipage}\par
+\noindent\begin{minipage}{\columnwidth}\scriptsize\setlength{\tabcolsep}{2.5pt}
+\begin{tabularx}{\columnwidth}{@{} L{0.27} L{0.33} Y @{}}
+Black mass processing & 562920 or 331410 & Black mass \\
+\end{tabularx}
+\end{minipage}\par
+\noindent\begin{minipage}{\columnwidth}\scriptsize\setlength{\tabcolsep}{2.5pt}
+\begin{tabularx}{\columnwidth}{@{} L{0.27} L{0.33} Y @{}}
+Refining, secondary lead & 331410; inorganic chemicals & Sulphates, lead \\
+\end{tabularx}
+\end{minipage}\par
+\noindent\begin{minipage}{\columnwidth}\scriptsize\setlength{\tabcolsep}{2.5pt}
+\begin{tabularx}{\columnwidth}{@{} L{0.27} L{0.33} Y @{}}
+End markets & 335910; cathode plants & 8549 \\
+\bottomrule
+\end{tabularx}
+\end{minipage}\par\medskip
+
+\begin{coltablehead}{Batteries: key data, providers and locations.}{tab:data-batt}
+\begin{tabularx}{\columnwidth}{@{} L{0.30} Y L{0.11} @{}}
+\toprule
+\textbf{Need} & \textbf{Provider and where held} & \textbf{Access} \\
+\midrule
+Tonnes by chemistry and province & Call2Recycle Canada, provincial annual reports \citep{c2rbc2023}; Appel \`a Recycler (QC) \citep{call2recycle} & Pub \\
+\end{tabularx}
+\end{coltablehead}
+\noindent\begin{minipage}{\columnwidth}\scriptsize\setlength{\tabcolsep}{2.5pt}
+\begin{tabularx}{\columnwidth}{@{} L{0.30} Y L{0.11} @{}}
+Ontario hauler and processor tonnes & RPRA, battery reports under O.~Reg.~30/20 \citep{ontario2020batteries} & Pub; Req \\
+\end{tabularx}
+\end{minipage}\par
+\noindent\begin{minipage}{\columnwidth}\scriptsize\setlength{\tabcolsep}{2.5pt}
+\begin{tabularx}{\columnwidth}{@{} L{0.30} Y L{0.11} @{}}
+Lithium-ion processing costs & \citet{gonzales2023}; processor filings; interviews & Pub; Prim \\
+\end{tabularx}
+\end{minipage}\par
+\noindent\begin{minipage}{\columnwidth}\scriptsize\setlength{\tabcolsep}{2.5pt}
+\begin{tabularx}{\columnwidth}{@{} L{0.30} Y L{0.11} @{}}
+Processor and smelter costs, jobs, prices & Processors and smelters: CIC datasets or our request & Prim \\
+\end{tabularx}
+\end{minipage}\par
+\noindent\begin{minipage}{\columnwidth}\scriptsize\setlength{\tabcolsep}{2.5pt}
+\begin{tabularx}{\columnwidth}{@{} L{0.30} Y L{0.11} @{}}
+Exports of spent batteries & ECCC cross-border permits \citep{sor2021}; trade HS 8549 \citep{statcancimt} & Req; Pub \\
+\end{tabularx}
+\end{minipage}\par
+\noindent\begin{minipage}{\columnwidth}\scriptsize\setlength{\tabcolsep}{2.5pt}
+\begin{tabularx}{\columnwidth}{@{} L{0.30} Y L{0.11} @{}}
+EV fleet and future returns & Statistics Canada, new motor vehicle registrations, 20-10-0024 \citep{statcannewveh} & Pub \\
+\bottomrule
+\end{tabularx}
+\end{minipage}\par\medskip
+
+\begin{coltablehead}{Scrap tires: functions, NAICS and products.}{tab:map-tires}
+\begin{tabularx}{\columnwidth}{@{} L{0.27} L{0.33} Y @{}}
+\toprule
+\textbf{Function} & \textbf{NAICS} & \textbf{Product / HS} \\
+\midrule
+Collection, hauling & 562110; 484 & Collection services \\
+\end{tabularx}
+\end{coltablehead}
+\noindent\begin{minipage}{\columnwidth}\scriptsize\setlength{\tabcolsep}{2.5pt}
+\begin{tabularx}{\columnwidth}{@{} L{0.27} L{0.33} Y @{}}
+Shredding, granulation & 562920; 326290 & 4004 crumb, shred \\
+\end{tabularx}
+\end{minipage}\par
+\noindent\begin{minipage}{\columnwidth}\scriptsize\setlength{\tabcolsep}{2.5pt}
+\begin{tabularx}{\columnwidth}{@{} L{0.27} L{0.33} Y @{}}
+Steel separation, brokerage & 562920; 418110 & 7204 steel \\
+\end{tabularx}
+\end{minipage}\par
+\noindent\begin{minipage}{\columnwidth}\scriptsize\setlength{\tabcolsep}{2.5pt}
+\begin{tabularx}{\columnwidth}{@{} L{0.27} L{0.33} Y @{}}
+Moulded products & 326290 & Rubber products \\
+\end{tabularx}
+\end{minipage}\par
+\noindent\begin{minipage}{\columnwidth}\scriptsize\setlength{\tabcolsep}{2.5pt}
+\begin{tabularx}{\columnwidth}{@{} L{0.27} L{0.33} Y @{}}
+Aggregate, asphalt & 237 (civil works) & Tire-derived aggregate \\
+\end{tabularx}
+\end{minipage}\par
+\noindent\begin{minipage}{\columnwidth}\scriptsize\setlength{\tabcolsep}{2.5pt}
+\begin{tabularx}{\columnwidth}{@{} L{0.27} L{0.33} Y @{}}
+Fuel preparation and use & 562; 327310 (cement) & Tire-derived fuel \\
+\end{tabularx}
+\end{minipage}\par
+\noindent\begin{minipage}{\columnwidth}\scriptsize\setlength{\tabcolsep}{2.5pt}
+\begin{tabularx}{\columnwidth}{@{} L{0.27} L{0.33} Y @{}}
+Used and retreaded tires & 326210 (Phase~2, memo) & 4012 \\
+\end{tabularx}
+\end{minipage}\par
+\noindent\begin{minipage}{\columnwidth}\scriptsize\setlength{\tabcolsep}{2.5pt}
+\begin{tabularx}{\columnwidth}{@{} L{0.27} L{0.33} Y @{}}
+Residual disposal & 562210 & Not circular output \\
+\bottomrule
+\end{tabularx}
+\end{minipage}\par\medskip
+
+\begin{coltablehead}{Scrap tires: key data, providers and locations.}{tab:data-tires}
+\begin{tabularx}{\columnwidth}{@{} L{0.30} Y L{0.11} @{}}
+\toprule
+\textbf{Need} & \textbf{Provider and where held} & \textbf{Access} \\
+\midrule
+National tonnes and end uses & CATRA, annual report and provincial data, catraonline.ca \citep{catra2024, catrandata, tsbc2025catra} & Pub \\
+\end{tabularx}
+\end{coltablehead}
+\noindent\begin{minipage}{\columnwidth}\scriptsize\setlength{\tabcolsep}{2.5pt}
+\begin{tabularx}{\columnwidth}{@{} L{0.30} Y L{0.11} @{}}
+Provincial programme reports & RPRA \citep{rpratires}; TSBC \citep{tsbc2023, tsbc2024report}; ARMA \citep{arma2025}; RECYC-QU\'EBEC \citep{recycquebectires}; Tire Stewardship Manitoba \citep{tsm2024}; other CATRA members \citep{catramembers} & Pub \\
+\end{tabularx}
+\end{minipage}\par
+\noindent\begin{minipage}{\columnwidth}\scriptsize\setlength{\tabcolsep}{2.5pt}
+\begin{tabularx}{\columnwidth}{@{} L{0.30} Y L{0.11} @{}}
+Programme participants & RPRA PRO directory \citep{rpratirepros}; ARMA processors \citep{armaregs}; TSBC plan \citep{tsbcplan2024} & Pub \\
+\end{tabularx}
+\end{minipage}\par
+\noindent\begin{minipage}{\columnwidth}\scriptsize\setlength{\tabcolsep}{2.5pt}
+\begin{tabularx}{\columnwidth}{@{} L{0.30} Y L{0.11} @{}}
+Processor costs, jobs, prices, shipments & Processors and haulers: CIC datasets or our request; ASM for 3262, 327310 \citep{statcanasm} & Prim; Pub \\
+\end{tabularx}
+\end{minipage}\par
+\noindent\begin{minipage}{\columnwidth}\scriptsize\setlength{\tabcolsep}{2.5pt}
+\begin{tabularx}{\columnwidth}{@{} L{0.30} Y L{0.11} @{}}
+Trade & HS 4004, 4012 \citep{statcancimt}; exports by partner \citep{witstires2023} & Pub \\
+\end{tabularx}
+\end{minipage}\par
+\noindent\begin{minipage}{\columnwidth}\scriptsize\setlength{\tabcolsep}{2.5pt}
+\begin{tabularx}{\columnwidth}{@{} L{0.30} Y L{0.11} @{}}
+Outputs and environmental factors & CATRA/eTracks \citep{catraetracks2024, catralca2024v1} & Pub \\
+\bottomrule
+\end{tabularx}
+\end{minipage}\par\medskip
+
+\begin{coltablehead}{Hazardous and special products: functions, NAICS and products.}{tab:map-hsp}
+\begin{tabularx}{\columnwidth}{@{} L{0.27} L{0.33} Y @{}}
+\toprule
+\textbf{Function} & \textbf{NAICS} & \textbf{Product / HS} \\
+\midrule
+Depot collection & 562110; municipal government & Collection services \\
+\end{tabularx}
+\end{coltablehead}
+\noindent\begin{minipage}{\columnwidth}\scriptsize\setlength{\tabcolsep}{2.5pt}
+\begin{tabularx}{\columnwidth}{@{} L{0.27} L{0.33} Y @{}}
+Treatment and disposal & 562210 & Treatment services \\
+\end{tabularx}
+\end{minipage}\par
+\noindent\begin{minipage}{\columnwidth}\scriptsize\setlength{\tabcolsep}{2.5pt}
+\begin{tabularx}{\columnwidth}{@{} L{0.27} L{0.33} Y @{}}
+Paint reprocessing & 325510 & Recycled paint \\
+\end{tabularx}
+\end{minipage}\par
+\noindent\begin{minipage}{\columnwidth}\scriptsize\setlength{\tabcolsep}{2.5pt}
+\begin{tabularx}{\columnwidth}{@{} L{0.27} L{0.33} Y @{}}
+Lamp processing & 562920 & Glass, metals, mercury \\
+\bottomrule
+\end{tabularx}
+\end{minipage}\par\medskip
+
+\begin{coltablehead}{Hazardous and special products: key data, providers and locations.}{tab:data-hsp}
+\begin{tabularx}{\columnwidth}{@{} L{0.30} Y L{0.11} @{}}
+\toprule
+\textbf{Need} & \textbf{Provider and where held} & \textbf{Access} \\
+\midrule
+Tonnes and costs: paint, lamps, household hazardous waste & Product Care, annual and provincial reports \citep{productcare2023, productcarecpca}; \'Eco-Peinture (QC) \citep{ecopeinture}; ARMA \citep{arma2025}; RPRA HSP reports \citep{rprahsp} & Pub \\
+\end{tabularx}
+\end{coltablehead}
+\noindent\begin{minipage}{\columnwidth}\scriptsize\setlength{\tabcolsep}{2.5pt}
+\begin{tabularx}{\columnwidth}{@{} L{0.30} Y L{0.11} @{}}
+Municipal depot costs & RPRA Datacall \citep{rpradatacall}; Statistics Canada 10-10-0173 \citep{statcanmunicipal} & Pub \\
+\end{tabularx}
+\end{minipage}\par
+\noindent\begin{minipage}{\columnwidth}\scriptsize\setlength{\tabcolsep}{2.5pt}
+\begin{tabularx}{\columnwidth}{@{} L{0.30} Y L{0.11} @{}}
+Household disposal behaviour & Statistics Canada, Households and the Environment Survey \citep{statcanhes, statcan2022hazardous} & Pub \\
+\end{tabularx}
+\end{minipage}\par
+\noindent\begin{minipage}{\columnwidth}\scriptsize\setlength{\tabcolsep}{2.5pt}
+\begin{tabularx}{\columnwidth}{@{} L{0.30} Y L{0.11} @{}}
+Processor costs, jobs & Contracted processors: CIC datasets or our request & Prim \\
+\bottomrule
+\end{tabularx}
+\end{minipage}\par\medskip
+
+\begin{coltablehead}{Pharmaceuticals and sharps: functions, NAICS and products.}{tab:map-pharma}
+\begin{tabularx}{\columnwidth}{@{} L{0.27} L{0.33} Y @{}}
+\toprule
+\textbf{Function} & \textbf{NAICS} & \textbf{Product / HS} \\
+\midrule
+Stewardship administration & 813910 & Programme services \\
+\end{tabularx}
+\end{coltablehead}
+\noindent\begin{minipage}{\columnwidth}\scriptsize\setlength{\tabcolsep}{2.5pt}
+\begin{tabularx}{\columnwidth}{@{} L{0.27} L{0.33} Y @{}}
+Collection points & 446110 (pharmacies) & Handling services \\
+\end{tabularx}
+\end{minipage}\par
+\noindent\begin{minipage}{\columnwidth}\scriptsize\setlength{\tabcolsep}{2.5pt}
+\begin{tabularx}{\columnwidth}{@{} L{0.27} L{0.33} Y @{}}
+Collection, reverse logistics & 562110; 484 & Hazardous waste transport \\
+\end{tabularx}
+\end{minipage}\par
+\noindent\begin{minipage}{\columnwidth}\scriptsize\setlength{\tabcolsep}{2.5pt}
+\begin{tabularx}{\columnwidth}{@{} L{0.27} L{0.33} Y @{}}
+Incineration, autoclaving & 562210 & 3006.92 waste pharmaceuticals \\
+\end{tabularx}
+\end{minipage}\par
+\noindent\begin{minipage}{\columnwidth}\scriptsize\setlength{\tabcolsep}{2.5pt}
+\begin{tabularx}{\columnwidth}{@{} L{0.27} L{0.33} Y @{}}
+Container reprocessing & 562, 561 & Reusable containers \\
+\end{tabularx}
+\end{minipage}\par
+\noindent\begin{minipage}{\columnwidth}\scriptsize\setlength{\tabcolsep}{2.5pt}
+\begin{tabularx}{\columnwidth}{@{} L{0.27} L{0.33} Y @{}}
+Material recovery & 562920; 3252, 3261 & Secondary pellets \\
+\end{tabularx}
+\end{minipage}\par
+\noindent\begin{minipage}{\columnwidth}\scriptsize\setlength{\tabcolsep}{2.5pt}
+\begin{tabularx}{\columnwidth}{@{} L{0.27} L{0.33} Y @{}}
+Useful energy & 2211 & Heat, power \\
+\bottomrule
+\end{tabularx}
+\end{minipage}\par\medskip
+
+\begin{coltablehead}{Pharmaceuticals and sharps: key data, providers and locations.}{tab:data-pharma}
+\begin{tabularx}{\columnwidth}{@{} L{0.30} Y L{0.11} @{}}
+\toprule
+\textbf{Need} & \textbf{Provider and where held} & \textbf{Access} \\
+\midrule
+Collections, sites, costs, routes by province & HPSA reports, healthsteward.ca \citep{hpsa2023, hpsa2024cons, hpsamb2025, hpsaon2024, hpsanb2024, hpsanbplan2025} & Pub; Prim \\
+\end{tabularx}
+\end{coltablehead}
+\noindent\begin{minipage}{\columnwidth}\scriptsize\setlength{\tabcolsep}{2.5pt}
+\begin{tabularx}{\columnwidth}{@{} L{0.30} Y L{0.11} @{}}
+Quebec, Alberta, Nova Scotia programmes & SIRSAU \citep{sirsau}; ENVIRx \citep{envirx2023}; Pharmacy Association of Nova Scotia \citep{nsmdp} & Pub; Req \\
+\end{tabularx}
+\end{minipage}\par
+\noindent\begin{minipage}{\columnwidth}\scriptsize\setlength{\tabcolsep}{2.5pt}
+\begin{tabularx}{\columnwidth}{@{} L{0.30} Y L{0.11} @{}}
+Household disposal behaviour & Statistics Canada, Households and the Environment Survey; 38-10-0155 \citep{statcanhes, statcan38100155} & Pub \\
+\end{tabularx}
+\end{minipage}\par
+\noindent\begin{minipage}{\columnwidth}\scriptsize\setlength{\tabcolsep}{2.5pt}
+\begin{tabularx}{\columnwidth}{@{} L{0.30} Y L{0.11} @{}}
+Disposal costs (\$/kg) & Contracted incinerators and haulers: CIC datasets or our request & Prim \\
+\end{tabularx}
+\end{minipage}\par
+\noindent\begin{minipage}{\columnwidth}\scriptsize\setlength{\tabcolsep}{2.5pt}
+\begin{tabularx}{\columnwidth}{@{} L{0.30} Y L{0.11} @{}}
+Medicine use (consumption proxy) & CIHI, NPDUIS \citep{cihinpduis} & Req \\
+\end{tabularx}
+\end{minipage}\par
+\noindent\begin{minipage}{\columnwidth}\scriptsize\setlength{\tabcolsep}{2.5pt}
+\begin{tabularx}{\columnwidth}{@{} L{0.30} Y L{0.11} @{}}
+Reusable containers; treatment benchmarks & Daniels Health \citep{danielshealth}; WHO \citep{who2025pharma} & Pub \\
+\bottomrule
+\end{tabularx}
+\end{minipage}\par\medskip
+
+\begin{coltablehead}{Automotive recovery: functions, NAICS and products.}{tab:map-auto}
+\begin{tabularx}{\columnwidth}{@{} L{0.27} L{0.33} Y @{}}
+\toprule
+\textbf{Function} & \textbf{NAICS} & \textbf{Product / HS} \\
+\midrule
+Dismantling, used parts & 415390 & Used parts \\
+\end{tabularx}
+\end{coltablehead}
+\noindent\begin{minipage}{\columnwidth}\scriptsize\setlength{\tabcolsep}{2.5pt}
+\begin{tabularx}{\columnwidth}{@{} L{0.27} L{0.33} Y @{}}
+Shredding, metal brokerage & 418110, 562920 & 7204 ferrous scrap \\
+\end{tabularx}
+\end{minipage}\par
+\noindent\begin{minipage}{\columnwidth}\scriptsize\setlength{\tabcolsep}{2.5pt}
+\begin{tabularx}{\columnwidth}{@{} L{0.27} L{0.33} Y @{}}
+Steel end market & 331110 & Steel \\
+\end{tabularx}
+\end{minipage}\par
+\noindent\begin{minipage}{\columnwidth}\scriptsize\setlength{\tabcolsep}{2.5pt}
+\begin{tabularx}{\columnwidth}{@{} L{0.27} L{0.33} Y @{}}
+Non-ferrous end market & 3314 & 7404, 7602 \\
+\bottomrule
+\end{tabularx}
+\end{minipage}\par\medskip
+
+\begin{coltablehead}{Automotive recovery: key data, providers and locations.}{tab:data-auto}
+\begin{tabularx}{\columnwidth}{@{} L{0.30} Y L{0.11} @{}}
+\toprule
+\textbf{Need} & \textbf{Provider and where held} & \textbf{Access} \\
+\midrule
+Vehicles retired by province & Statistics Canada, vehicle registrations, 23-10-0308 (fleet change) \citep{statcanvehreg} & Pub \\
+\end{tabularx}
+\end{coltablehead}
+\noindent\begin{minipage}{\columnwidth}\scriptsize\setlength{\tabcolsep}{2.5pt}
+\begin{tabularx}{\columnwidth}{@{} L{0.30} Y L{0.11} @{}}
+Dismantler revenue, costs, jobs & Automotive Recyclers of Canada and provincial associations \citep{arcsite}: CIC datasets or our request & Prim \\
+\end{tabularx}
+\end{minipage}\par
+\noindent\begin{minipage}{\columnwidth}\scriptsize\setlength{\tabcolsep}{2.5pt}
+\begin{tabularx}{\columnwidth}{@{} L{0.30} Y L{0.11} @{}}
+Material yields per vehicle & \citet{sawyer2009}; \citet{arc2022} & Pub \\
+\end{tabularx}
+\end{minipage}\par
+\noindent\begin{minipage}{\columnwidth}\scriptsize\setlength{\tabcolsep}{2.5pt}
+\begin{tabularx}{\columnwidth}{@{} L{0.30} Y L{0.11} @{}}
+Used oil, filters, antifreeze & SOGHU (QC) and provincial used oil associations: annual reports \citep{soghu} & Pub \\
+\end{tabularx}
+\end{minipage}\par
+\noindent\begin{minipage}{\columnwidth}\scriptsize\setlength{\tabcolsep}{2.5pt}
+\begin{tabularx}{\columnwidth}{@{} L{0.30} Y L{0.11} @{}}
+Steel end market & ASM for 331110 \citep{statcanasm}; EAF mill list \citep{eccsteel}; trade HS 7204 \citep{statcancimt} & Pub \\
+\bottomrule
+\end{tabularx}
+\end{minipage}\par\medskip
+
+\begin{coltablehead}{Agricultural stewardship: functions, NAICS and products.}{tab:map-ag}
+\begin{tabularx}{\columnwidth}{@{} L{0.27} L{0.33} Y @{}}
+\toprule
+\textbf{Function} & \textbf{NAICS} & \textbf{Product / HS} \\
+\midrule
+Programme administration & 813910 & Stewardship services \\
+\end{tabularx}
+\end{coltablehead}
+\noindent\begin{minipage}{\columnwidth}\scriptsize\setlength{\tabcolsep}{2.5pt}
+\begin{tabularx}{\columnwidth}{@{} L{0.27} L{0.33} Y @{}}
+Collection sites, transport & 562110; 484; farm-supply retail & Collection services \\
+\end{tabularx}
+\end{minipage}\par
+\noindent\begin{minipage}{\columnwidth}\scriptsize\setlength{\tabcolsep}{2.5pt}
+\begin{tabularx}{\columnwidth}{@{} L{0.27} L{0.33} Y @{}}
+Sorting, washing, baling & 562920 & Bales \\
+\end{tabularx}
+\end{minipage}\par
+\noindent\begin{minipage}{\columnwidth}\scriptsize\setlength{\tabcolsep}{2.5pt}
+\begin{tabularx}{\columnwidth}{@{} L{0.27} L{0.33} Y @{}}
+Brokerage & 418190 & 3915 \\
+\end{tabularx}
+\end{minipage}\par
+\noindent\begin{minipage}{\columnwidth}\scriptsize\setlength{\tabcolsep}{2.5pt}
+\begin{tabularx}{\columnwidth}{@{} L{0.27} L{0.33} Y @{}}
+Pelletising, end markets & 325991, 3261 & Recycled resin, products \\
+\end{tabularx}
+\end{minipage}\par
+\noindent\begin{minipage}{\columnwidth}\scriptsize\setlength{\tabcolsep}{2.5pt}
+\begin{tabularx}{\columnwidth}{@{} L{0.27} L{0.33} Y @{}}
+Safe treatment of chemicals & 562210 & Destruction services \\
+\bottomrule
+\end{tabularx}
+\end{minipage}\par\medskip
+
+\begin{coltablehead}{Agricultural stewardship: key data, providers and locations.}{tab:data-ag}
+\begin{tabularx}{\columnwidth}{@{} L{0.30} Y L{0.11} @{}}
+\toprule
+\textbf{Need} & \textbf{Provider and where held} & \textbf{Access} \\
+\midrule
+Generation by plastic type and province & Cleanfarms characterisation study, cleanfarms.ca \citep{cleanfarms2021} & Pub \\
+\end{tabularx}
+\end{coltablehead}
+\noindent\begin{minipage}{\columnwidth}\scriptsize\setlength{\tabcolsep}{2.5pt}
+\begin{tabularx}{\columnwidth}{@{} L{0.30} Y L{0.11} @{}}
+Programme tonnes, rates, costs and routes & Cleanfarms annual report and programme plan \citep{cleanfarms2024ar, cleanfarms2024, cleanfarmsplan2024}; AgriR\'ECUP (QC); Saskatchewan grain bag programme \citep{cleanfarmssk2021, cleanfarmssk2022} & Pub; Prim \\
+\end{tabularx}
+\end{minipage}\par
+\noindent\begin{minipage}{\columnwidth}\scriptsize\setlength{\tabcolsep}{2.5pt}
+\begin{tabularx}{\columnwidth}{@{} L{0.30} Y L{0.11} @{}}
+Processor locations, yields, prices & Reprocessors \citep{aprg2023, producerbashaw}: CIC datasets or our request & Pub; Prim \\
+\end{tabularx}
+\end{minipage}\par
+\noindent\begin{minipage}{\columnwidth}\scriptsize\setlength{\tabcolsep}{2.5pt}
+\begin{tabularx}{\columnwidth}{@{} L{0.30} Y L{0.11} @{}}
+Farm counts to scale generation & Statistics Canada, Census of Agriculture \citep{statcancensusag} & Pub \\
+\end{tabularx}
+\end{minipage}\par
+\noindent\begin{minipage}{\columnwidth}\scriptsize\setlength{\tabcolsep}{2.5pt}
+\begin{tabularx}{\columnwidth}{@{} L{0.30} Y L{0.11} @{}}
+Plastic flows (reconciliation) & Statistics Canada, physical flow account for plastic \citep{statcanplastic} & Pub \\
+\bottomrule
+\end{tabularx}
+\end{minipage}\par\medskip
+
+\begin{coltablehead}{Food salvage and organics: functions, NAICS and products.}{tab:map-org}
+\begin{tabularx}{\columnwidth}{@{} L{0.27} L{0.33} Y @{}}
+\toprule
+\textbf{Function} & \textbf{NAICS} & \textbf{Product / HS} \\
+\midrule
+Food rescue & 624210; 413 & Rescued food (transfer) \\
+\end{tabularx}
+\end{coltablehead}
+\noindent\begin{minipage}{\columnwidth}\scriptsize\setlength{\tabcolsep}{2.5pt}
+\begin{tabularx}{\columnwidth}{@{} L{0.27} L{0.33} Y @{}}
+Organics collection, transport & 562110; 484; municipal government & Collection services \\
+\end{tabularx}
+\end{minipage}\par
+\noindent\begin{minipage}{\columnwidth}\scriptsize\setlength{\tabcolsep}{2.5pt}
+\begin{tabularx}{\columnwidth}{@{} L{0.27} L{0.33} Y @{}}
+Composting & 562210; 3253 & Compost; 3101 \\
+\end{tabularx}
+\end{minipage}\par
+\noindent\begin{minipage}{\columnwidth}\scriptsize\setlength{\tabcolsep}{2.5pt}
+\begin{tabularx}{\columnwidth}{@{} L{0.27} L{0.33} Y @{}}
+Anaerobic digestion & 562210; 221119; 2212 & Biogas, RNG \\
+\end{tabularx}
+\end{minipage}\par
+\noindent\begin{minipage}{\columnwidth}\scriptsize\setlength{\tabcolsep}{2.5pt}
+\begin{tabularx}{\columnwidth}{@{} L{0.27} L{0.33} Y @{}}
+Sorting, preprocessing & 562920 & Prepared feedstock \\
+\end{tabularx}
+\end{minipage}\par
+\noindent\begin{minipage}{\columnwidth}\scriptsize\setlength{\tabcolsep}{2.5pt}
+\begin{tabularx}{\columnwidth}{@{} L{0.27} L{0.33} Y @{}}
+Feed recovery & 3111 & Animal feed \\
+\end{tabularx}
+\end{minipage}\par
+\noindent\begin{minipage}{\columnwidth}\scriptsize\setlength{\tabcolsep}{2.5pt}
+\begin{tabularx}{\columnwidth}{@{} L{0.27} L{0.33} Y @{}}
+Residual landfill (reference only) & 562210 & Not circular output \\
+\bottomrule
+\end{tabularx}
+\end{minipage}\par\medskip
+
+\begin{coltablehead}{Food salvage and organics: key data, providers and locations.}{tab:data-org}
+\begin{tabularx}{\columnwidth}{@{} L{0.30} Y L{0.11} @{}}
+\toprule
+\textbf{Need} & \textbf{Provider and where held} & \textbf{Access} \\
+\midrule
+Disposal and organics diverted by province & Statistics Canada, 38-10-0032, 38-10-0179 \citep{statcandisposal, statcandiversion} & Pub \\
+\end{tabularx}
+\end{coltablehead}
+\noindent\begin{minipage}{\columnwidth}\scriptsize\setlength{\tabcolsep}{2.5pt}
+\begin{tabularx}{\columnwidth}{@{} L{0.30} Y L{0.11} @{}}
+Food share of residual waste & ECCC, National waste characterisation report \citep{ecccwastechar} & Pub \\
+\end{tabularx}
+\end{minipage}\par
+\noindent\begin{minipage}{\columnwidth}\scriptsize\setlength{\tabcolsep}{2.5pt}
+\begin{tabularx}{\columnwidth}{@{} L{0.30} Y L{0.11} @{}}
+Municipal organics tonnes and costs & RPRA Datacall (ON) \citep{rpradatacall}; Statistics Canada 10-10-0173 \citep{statcanmunicipal} & Pub \\
+\end{tabularx}
+\end{minipage}\par
+\noindent\begin{minipage}{\columnwidth}\scriptsize\setlength{\tabcolsep}{2.5pt}
+\begin{tabularx}{\columnwidth}{@{} L{0.30} Y L{0.11} @{}}
+Composting, digestion and RNG economics & Compost Council of Canada \citep{compostcouncil}; Canadian Biogas Association \citep{cba2026}; operators & Pub; Prim \\
+\end{tabularx}
+\end{minipage}\par
+\noindent\begin{minipage}{\columnwidth}\scriptsize\setlength{\tabcolsep}{2.5pt}
+\begin{tabularx}{\columnwidth}{@{} L{0.30} Y L{0.11} @{}}
+Food rescued, its value, interprovincial flows & Second Harvest \citep{gooch2024, secondharvestreports}; Food Banks Canada \citep{hungercount, fbcnfss}; Recycling Council of Alberta \citep{rca2023foodrescue} & Pub; Req \\
+\end{tabularx}
+\end{minipage}\par
+\noindent\begin{minipage}{\columnwidth}\scriptsize\setlength{\tabcolsep}{2.5pt}
+\begin{tabularx}{\columnwidth}{@{} L{0.30} Y L{0.11} @{}}
+Food supply origins & CFIA \citep{cfia2026}; Canada Food Flows \citep{bajaj2025} & Pub \\
+\end{tabularx}
+\end{minipage}\par
+\noindent\begin{minipage}{\columnwidth}\scriptsize\setlength{\tabcolsep}{2.5pt}
+\begin{tabularx}{\columnwidth}{@{} L{0.30} Y L{0.11} @{}}
+Emission factors & ECCC organic waste GHG calculator \citep{eccc2022calc}; \citet{thapa2022} & Pub \\
+\bottomrule
+\end{tabularx}
+\end{minipage}\par\medskip
+
+\begin{coltablehead}{Non-regulated ICI recycling: functions, NAICS and products.}{tab:map-ici}
+\begin{tabularx}{\columnwidth}{@{} L{0.27} L{0.33} Y @{}}
+\toprule
+\textbf{Function} & \textbf{NAICS} & \textbf{Product / HS} \\
+\midrule
+Commercial collection & 562110 & Collection services \\
+\end{tabularx}
+\end{coltablehead}
+\noindent\begin{minipage}{\columnwidth}\scriptsize\setlength{\tabcolsep}{2.5pt}
+\begin{tabularx}{\columnwidth}{@{} L{0.27} L{0.33} Y @{}}
+Sorting, processing & 562920 & Bales, scrap \\
+\end{tabularx}
+\end{minipage}\par
+\noindent\begin{minipage}{\columnwidth}\scriptsize\setlength{\tabcolsep}{2.5pt}
+\begin{tabularx}{\columnwidth}{@{} L{0.27} L{0.33} Y @{}}
+Brokerage & 4181 & 4707, 3915, 7204 \\
+\end{tabularx}
+\end{minipage}\par
+\noindent\begin{minipage}{\columnwidth}\scriptsize\setlength{\tabcolsep}{2.5pt}
+\begin{tabularx}{\columnwidth}{@{} L{0.27} L{0.33} Y @{}}
+End markets & As streams i and vii & --- \\
+\bottomrule
+\end{tabularx}
+\end{minipage}\par\medskip
+
+\begin{coltablehead}{Non-regulated ICI recycling: key data, providers and locations.}{tab:data-ici}
+\begin{tabularx}{\columnwidth}{@{} L{0.30} Y L{0.11} @{}}
+\toprule
+\textbf{Need} & \textbf{Provider and where held} & \textbf{Access} \\
+\midrule
+Non-residential tonnes by material and province & Statistics Canada, Waste Management Survey \citep{statcan2026nonres, statcandiversion} & Pub \\
+\end{tabularx}
+\end{coltablehead}
+\noindent\begin{minipage}{\columnwidth}\scriptsize\setlength{\tabcolsep}{2.5pt}
+\begin{tabularx}{\columnwidth}{@{} L{0.30} Y L{0.11} @{}}
+Private recycler revenue and costs & Statistics Canada, Waste Management Industry Survey, business sector \citep{statcanwms}; short processor survey & Pub; Prim \\
+\end{tabularx}
+\end{minipage}\par
+\noindent\begin{minipage}{\columnwidth}\scriptsize\setlength{\tabcolsep}{2.5pt}
+\begin{tabularx}{\columnwidth}{@{} L{0.30} Y L{0.11} @{}}
+Composition of ICI waste & ECCC \citep{ecccwastechar}; RECYC-QU\'EBEC Bilan \citep{recycquebecbilan} & Pub \\
+\end{tabularx}
+\end{minipage}\par
+\noindent\begin{minipage}{\columnwidth}\scriptsize\setlength{\tabcolsep}{2.5pt}
+\begin{tabularx}{\columnwidth}{@{} L{0.30} Y L{0.11} @{}}
+Policy context and gaps & Auditor General of Ontario \citep{auditoron2021} & Pub \\
+\bottomrule
+\end{tabularx}
+\end{minipage}\par\medskip
 
 \end{multicols}
 
